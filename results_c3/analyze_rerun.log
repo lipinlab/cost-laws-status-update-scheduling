@@ -1,0 +1,5 @@
+[analyze] grid complete: 32 cells x 30 seeds x 8 subsets
+[analyze] shapley_table.md written
+[analyze] six_orders.txt written
+[analyze] verdict_c3.txt written (2s total)
+[done] stage=analyze OK

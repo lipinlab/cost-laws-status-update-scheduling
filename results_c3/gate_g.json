@@ -1,0 +1,24 @@
+{
+ "cells": [
+  [
+   50,
+   0.9,
+   0.1,
+   "t1"
+  ],
+  [
+   200,
+   0.6,
+   0.2,
+   "t2"
+  ]
+ ],
+ "seeds_per_cell": 30,
+ "arms": [
+  "CWT",
+  "empty"
+ ],
+ "checks": 120,
+ "criterion": "util_mean bitwise ==",
+ "ok": true
+}

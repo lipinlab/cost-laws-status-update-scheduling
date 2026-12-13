@@ -1,0 +1,40 @@
+# 边际序列派生档 2026-12-11（精读对账补立）
+# 算法: make_figs_b.py 的 marginal_by_sigma() —— 逐格 (fieldw_ca.util_mean - waoi_ca.util_mean)/max|util|，按 sigma 均值
+# 复算: cd ai-research/papers/afct_tccn_experiments && python3 内联（调 make_figs_b.marginal_by_sigma，见 memory/2026-12-11.md）
+# 用途: Law 4 稿引四值的精确源 + 「符号律跨结构复现」主张的五结构证据
+
+## arm1 盲拟合（results_real/runs_r3_arm1.jsonl）——稿引序列
+sigma=0  : -3.07e-05   （稿引圆整 -3.1e-5）
+sigma=0.3: -1.42e-05   （稿引圆整 -1.4e-5）
+sigma=0.6: +1.40e-04   （稿引圆整 +1.4e-4）
+sigma=0.9: +4.83e-04   （稿引圆整 +4.8e-4）
+
+## arm2 per-source（results_real/runs_r3_arm2.jsonl）
+sigma=0  : -2.95e-05
+sigma=0.3: -2.69e-06
+sigma=0.6: +1.62e-04
+sigma=0.9: +5.13e-04
+
+## synthetic（results_v3/scheduler_v3.jsonl，marginal_by_sigma 口径）
+sigma=0  : -2.78e-05
+sigma=0.3: +3.33e-05
+sigma=0.6: +2.68e-04
+sigma=0.9: +7.30e-04
+# 注: NUMBERS 9-15 行的 verdicts_v3.md ΔUtil 序列（-2.8e-5/+3.3e-5/+2.66e-4/+7.21e-4）
+#     为另一口径（ΔUtil），两口径并存不冲突，符号律同守恒
+
+## load-proxy（results_real/runs_v8/scheduler_v8_empirical.jsonl）
+sigma=0  : -6.62e-05
+sigma=0.3: +2.97e-05
+sigma=0.6: +3.93e-04
+sigma=0.9: +1.07e-03
+
+## packet-level（results_real/runs_v8_pkt/scheduler_v8_fitge_pkt.jsonl）
+sigma=0  : -4.61e-05
+sigma=0.3: +1.82e-05
+sigma=0.6: +2.38e-04
+sigma=0.9: +6.61e-04
+
+## 符号律核验（Law 4 主张）
+五结构全守恒: sigma=0 负（无价值）/ 0.3 近零（消失）/ 0.6、0.9 正（转正）——
+「a sign law replicated across synthetic, load-proxy, packet-level, and blind-fitted」成立。

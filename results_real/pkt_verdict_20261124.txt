@@ -1,0 +1,32 @@
+cells=960 runs=5760  mode=packet-level GE P_GB=0.0192 P_BG=0.59686 (MAWI v3)
+composed cut vs aoi_blind: overall mean=32.2%  by sigma=0.0:31.0% 0.3:31.6% 0.6:32.5% 0.9:33.6%
+sigma=0.0: paired gain mean=-2.659e-03 se=6.86e-05 n=240
+sigma=0.3: paired gain mean=-3.032e-03 se=9.89e-05 n=240
+sigma=0.6: paired gain mean=-4.323e-03 se=2.07e-04 n=240
+sigma=0.9: paired gain mean=-6.794e-03 se=3.65e-04 n=240
+done
+tiers: {'t2', 't1'}
+transform marginal sigma=0.0: mean=4.614e-05 se=2.87e-06 n=240
+transform marginal sigma=0.3: mean=-1.821e-05 se=1.57e-05 n=240
+transform marginal sigma=0.6: mean=-2.377e-04 se=3.56e-05 n=240
+transform marginal sigma=0.9: mean=-6.608e-04 se=6.61e-05 n=240
+ladder(N=50 s=0.9 b=0.1 t1): aoib=0.02 aoica=0.02 waoica=0.02 fieldwca=0.01
+  steps: ch=2.8 w=21.4 transform=2.9 total=27.1
+sigma=0.9 detail:
+  t1/aoi_blind: starve=0.0000 util=0.9842 stal=0.0158
+  t1/aoi_ca: starve=0.0000 util=0.9847 stal=0.0153
+  t1/fieldw_blind: starve=0.0000 util=0.9897 stal=0.0103
+  t1/fieldw_ca: starve=0.0000 util=0.9899 stal=0.0101
+  t1/random: starve=0.0000 util=0.9733 stal=0.0267
+  t1/waoi_ca: starve=0.0000 util=0.9894 stal=0.0106
+  t2/aoi_blind: starve=0.0000 util=0.9793 stal=0.0207
+  t2/aoi_ca: starve=0.0000 util=0.9798 stal=0.0202
+  t2/fieldw_blind: starve=0.0000 util=0.9866 stal=0.0134
+  t2/fieldw_ca: starve=0.0000 util=0.9870 stal=0.0130
+  t2/random: starve=0.0000 util=0.9644 stal=0.0356
+  t2/waoi_ca: starve=0.0000 util=0.9862 stal=0.0138
+--- unified convention: transform marginal = (u_fieldw - u_waoi)/max|u|, positive = transform helps ---
+sigma=0.0: -4.614e-05 se=2.87e-06
+sigma=0.3: +1.821e-05 se=1.57e-05
+sigma=0.6: +2.377e-04 se=3.56e-05
+sigma=0.9: +6.608e-04 se=6.61e-05

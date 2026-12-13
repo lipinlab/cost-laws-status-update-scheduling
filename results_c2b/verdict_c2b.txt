@@ -1,0 +1,12 @@
+verdict_c2b (PREREG_C_20261212 C2b, rev 2026-12-12)
+algo: PPO-lite, Plackett-Luce top-k sampling, GAE(0.99,0.95), clip 0.2, 3 epochs, value baseline on shared 5-feature trunk
+G gates: v3_drl.pairing_gates passed before both arms (bitwise eval_loop == run_policy); pl_logp np/torch selfcheck passed
+composed val recomputed on VAL grid: 0.990674 (C1 record 0.990674)
+run1 (no stabilizers) diverged to all-NaN nets in both arms; archived in results_c2b/run1_nan_diverged/ -- its 0.270126 readings are the NaN-policy degenerate value, not a learned result
+arm ppo64_lr1e3: endpoint val 0.990240 | peak val 0.990240 at 10000000 steps | vs composed: endpoint -0.000434, peak -0.000434 | diag={"nf_loss": 0, "nf_grad": 0, "lp_absmax": 574.042}
+  curves: {"200000": 0.9866594392500925, "1000000": 0.9896292445221765, "5000000": 0.9852734269157581, "10000000": 0.9902401438119317}
+arm ppo64_lr3e4: endpoint val 0.990318 | peak val 0.990318 at 10000000 steps | vs composed: endpoint -0.000357, peak -0.000357 | diag={"nf_loss": 0, "nf_grad": 0, "lp_absmax": 376.43}
+  curves: {"200000": 0.904096925725524, "1000000": 0.988170260198113, "5000000": 0.9902161563814782, "10000000": 0.9903176603274657}
+H-C2b verdict: SUPPORTED (best peak 0.990318, best endpoint 0.990318; PG family at 1e7 steps does not reach composed 0.990674)
+
+（claim-trace 对账注记：稿引圆整 0.04% = 峰值差 0.0004 util（0.990318 vs 0.990674）。）

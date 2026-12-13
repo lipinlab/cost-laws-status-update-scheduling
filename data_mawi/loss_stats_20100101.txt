@@ -1,0 +1,5 @@
+file: data_mawi/201001011400.dump.gz
+tcp data segments: 4981485  retransmissions: 116542  rate=0.02340
+clean-run: n=93232 mean=52.18 median=29 max=1405
+loss-run:  n=93231 mean=1.25 median=1 max=45
+packet-scale GE: P(clean->loss)=0.01916  P(loss->clean)=0.79998

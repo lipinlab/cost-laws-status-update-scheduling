@@ -1,0 +1,9 @@
+cells=480 runs=2880  chan=fitge_r3_het (per-source sampled GE)
+fieldw_ca cut vs aoib: overall=32.9%  by sigma=0.0:32.1% 0.3:32.4% 0.6:33.2% 0.9:34.2%
+transform marginal (fieldw-waoi) sigma=0.0: mean=-2.951e-05 se=2.18e-06 n=120
+transform marginal (fieldw-waoi) sigma=0.3: mean=-2.694e-06 se=1.86e-05 n=120
+transform marginal (fieldw-waoi) sigma=0.6: mean=1.620e-04 se=4.33e-05 n=120
+transform marginal (fieldw-waoi) sigma=0.9: mean=5.131e-04 se=8.23e-05 n=120
+ladder(N=50 s=0.9 b=0.1 het): aoib=0.0201 aoica=0.0191 waoica=0.0149 fieldwca=0.0144
+  steps: ch=4.9 w=20.8 transform=2.6 total=28.3
+done

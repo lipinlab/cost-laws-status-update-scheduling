@@ -1,0 +1,20 @@
+=== R1: beta_assoc=0 reproduces round 1 (bitwise) ===
+  all beta_assoc=0 rows == round1 gamma=1 lam=0.995 rows: True
+=== R2: fieldw - decay_age (exogenous info) by beta_assoc ===
+  ba=0.5: pooled dU=-0.00000 [-0.00000,-0.00000]  cells 1win/7loss/8over (of 16)
+  ba=1.0: pooled dU=-0.00000 [-0.00000,-0.00000]  cells 2win/8loss/6over (of 16)
+=== R3: dose-response (fieldw - decay_age pooled by ba) ===
+  ba=0.0: mean dU=-9.216474e-07 (n=480)
+  ba=0.5: mean dU=-8.110543e-07 (n=480)
+  ba=1.0: mean dU=-8.192170e-07 (n=480)
+=== R4: decomposition by ba (pooled) ===
+  ba=0.0: transform+d=+2.914173e-04  exogenous_info=-9.216474e-07  total=+2.904956e-04
+  ba=0.5: transform+d=+2.908427e-04  exogenous_info=-8.110543e-07  total=+2.900316e-04
+  ba=1.0: transform+d=+2.899076e-04  exogenous_info=-8.192170e-07  total=+2.890884e-04
+=== boundary slices (R2 at ba=1.0) ===
+  sigma=0.0: dU=-0.00000 [-0.00000,-0.00000]
+  sigma=0.6: dU=-0.00000 [-0.00000,-0.00000]
+  N=50 b=0.1: dU=-0.00000 [-0.00000,-0.00000]
+  N=50 b=0.2: dU=+0.00000 [-0.00000,+0.00000]
+  N=200 b=0.1: dU=-0.00000 [-0.00000,-0.00000]
+  N=200 b=0.2: dU=+0.00000 [+0.00000,+0.00000]

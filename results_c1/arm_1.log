@@ -1,0 +1,5 @@
+ckpt steps=200000 val_util=0.891682
+ckpt steps=1000000 val_util=0.820062
+ckpt steps=5000000 val_util=0.956253
+ckpt steps=10000000 val_util=0.870911
+ARM DONE dqn64_lr3e4 wall=4011s

@@ -1,0 +1,224 @@
+C3 six-order ladders (PREREG_C_20261212.md C3) -- scheduler_c3_factorial.py (analyze stage)
+
+口径声明:
+- staleness = 1 - util_mean (per seed, per cell); ladder defined on staleness (manuscript caliber). util table = 1 - staleness (exact complement, same account, not re-listed).
+- rung_i point estimate = relative drop of the staleness level of that step vs the previous rung's level, computed on the 30-seed mean levels (ratio-of-means; same caliber as verdicts_v3.md registered values 28.7/22.5/5.2). Values in percent.
+- rom +- = bootstrap SE of the ratio-of-means estimator (B=10000 resamples of the 30 seeds, rng seed 20261212).
+- psr = per-seed ratio mean +/- t*SE (df=29) -- alternate aggregation; late rungs can differ visibly from rom (mean-of-ratios vs ratio-of-means); registered caliber is rom.
+- rung path for order X->Y->Z: empty -> X -> XY -> CWT (XY = the pair subset).
+
+=== order C -> W -> T : path empty -> C -> CW -> CWT ===
+N=50 sigma=0.0 beta=0.1 tier=t1 | r1 rom 29.30 +- 0.11 | psr 29.30 +- 0.23 | r2 rom 20.47 +- 0.13 | psr 20.46 +- 0.27 | r3 rom -0.75 +- 0.03 | psr -0.75 +- 0.06
+N=50 sigma=0.0 beta=0.1 tier=t2 | r1 rom 33.61 +- 0.13 | psr 33.61 +- 0.27 | r2 rom 21.51 +- 0.09 | psr 21.51 +- 0.19 | r3 rom -0.47 +- 0.05 | psr -0.47 +- 0.11
+N=50 sigma=0.0 beta=0.2 tier=t1 | r1 rom 17.22 +- 0.12 | psr 17.21 +- 0.25 | r2 rom 25.40 +- 0.13 | psr 25.39 +- 0.27 | r3 rom -0.09 +- 0.02 | psr -0.09 +- 0.03
+N=50 sigma=0.0 beta=0.2 tier=t2 | r1 rom 23.30 +- 0.14 | psr 23.30 +- 0.29 | r2 rom 23.35 +- 0.16 | psr 23.34 +- 0.33 | r3 rom -0.10 +- 0.02 | psr -0.10 +- 0.05
+N=50 sigma=0.3 beta=0.1 tier=t1 | r1 rom 29.15 +- 0.16 | psr 29.17 +- 0.32 | r2 rom 20.98 +- 1.20 | psr 20.23 +- 2.47 | r3 rom 0.33 +- 0.56 | psr 0.40 +- 1.18
+N=50 sigma=0.3 beta=0.1 tier=t2 | r1 rom 33.55 +- 0.17 | psr 33.52 +- 0.34 | r2 rom 21.97 +- 1.11 | psr 21.27 +- 2.27 | r3 rom 0.00 +- 0.49 | psr 0.09 +- 1.05
+N=50 sigma=0.3 beta=0.2 tier=t1 | r1 rom 17.14 +- 0.15 | psr 17.14 +- 0.30 | r2 rom 25.56 +- 0.79 | psr 25.06 +- 1.67 | r3 rom 0.85 +- 0.28 | psr 0.89 +- 0.59
+N=50 sigma=0.3 beta=0.2 tier=t2 | r1 rom 23.26 +- 0.15 | psr 23.25 +- 0.31 | r2 rom 23.66 +- 0.71 | psr 23.21 +- 1.48 | r3 rom 0.73 +- 0.21 | psr 0.77 +- 0.45
+N=50 sigma=0.6 beta=0.1 tier=t1 | r1 rom 29.02 +- 0.17 | psr 29.05 +- 0.32 | r2 rom 21.63 +- 2.41 | psr 18.76 +- 4.69 | r3 rom 2.76 +- 1.01 | psr 3.00 +- 2.16
+N=50 sigma=0.6 beta=0.1 tier=t2 | r1 rom 33.37 +- 0.18 | psr 33.33 +- 0.34 | r2 rom 22.66 +- 2.25 | psr 19.98 +- 4.33 | r3 rom 2.32 +- 0.92 | psr 2.60 +- 1.96
+N=50 sigma=0.6 beta=0.2 tier=t1 | r1 rom 17.17 +- 0.17 | psr 17.15 +- 0.31 | r2 rom 25.79 +- 1.57 | psr 23.89 +- 3.15 | r3 rom 3.56 +- 0.48 | psr 3.69 +- 1.06
+N=50 sigma=0.6 beta=0.2 tier=t2 | r1 rom 23.25 +- 0.15 | psr 23.24 +- 0.29 | r2 rom 23.86 +- 1.42 | psr 22.15 +- 2.81 | r3 rom 3.06 +- 0.40 | psr 3.18 +- 0.88
+N=50 sigma=0.9 beta=0.1 tier=t1 (REF) | r1 rom 28.73 +- 0.19 | psr 28.82 +- 0.33 | r2 rom 22.52 +- 3.36 | psr 17.05 +- 6.35 | r3 rom 5.25 +- 1.39 | psr 5.79 +- 2.89
+N=50 sigma=0.9 beta=0.1 tier=t2 | r1 rom 32.91 +- 0.18 | psr 32.93 +- 0.33 | r2 rom 23.58 +- 3.08 | psr 18.55 +- 5.83 | r3 rom 5.00 +- 1.20 | psr 5.59 +- 2.56
+N=50 sigma=0.9 beta=0.2 tier=t1 | r1 rom 17.20 +- 0.19 | psr 17.15 +- 0.31 | r2 rom 26.07 +- 2.21 | psr 22.42 +- 4.29 | r3 rom 6.39 +- 0.62 | psr 6.77 +- 1.41
+N=50 sigma=0.9 beta=0.2 tier=t2 | r1 rom 23.18 +- 0.14 | psr 23.18 +- 0.28 | r2 rom 24.09 +- 1.99 | psr 20.82 +- 3.83 | r3 rom 5.57 +- 0.54 | psr 5.94 +- 1.25
+N=200 sigma=0.0 beta=0.1 tier=t1 | r1 rom 29.00 +- 0.10 | psr 29.00 +- 0.21 | r2 rom 35.14 +- 0.09 | psr 35.13 +- 0.19 | r3 rom -0.51 +- 0.01 | psr -0.51 +- 0.03
+N=200 sigma=0.0 beta=0.1 tier=t2 | r1 rom 33.26 +- 0.08 | psr 33.26 +- 0.18 | r2 rom 35.16 +- 0.08 | psr 35.15 +- 0.17 | r3 rom -0.68 +- 0.02 | psr -0.68 +- 0.04
+N=200 sigma=0.0 beta=0.2 tier=t1 | r1 rom 16.80 +- 0.11 | psr 16.80 +- 0.23 | r2 rom 35.79 +- 0.10 | psr 35.79 +- 0.21 | r3 rom -0.08 +- 0.00 | psr -0.08 +- 0.01
+N=200 sigma=0.0 beta=0.2 tier=t2 | r1 rom 23.09 +- 0.12 | psr 23.09 +- 0.24 | r2 rom 32.86 +- 0.10 | psr 32.86 +- 0.21 | r3 rom -0.08 +- 0.01 | psr -0.08 +- 0.02
+N=200 sigma=0.3 beta=0.1 tier=t1 | r1 rom 28.85 +- 0.12 | psr 28.87 +- 0.23 | r2 rom 35.66 +- 0.93 | psr 35.09 +- 1.70 | r3 rom 0.70 +- 0.27 | psr 0.73 +- 0.57
+N=200 sigma=0.3 beta=0.1 tier=t2 | r1 rom 33.20 +- 0.11 | psr 33.22 +- 0.21 | r2 rom 35.60 +- 0.88 | psr 35.06 +- 1.62 | r3 rom 0.24 +- 0.29 | psr 0.27 +- 0.60
+N=200 sigma=0.3 beta=0.2 tier=t1 | r1 rom 16.79 +- 0.14 | psr 16.81 +- 0.27 | r2 rom 36.02 +- 0.59 | psr 35.66 +- 1.06 | r3 rom 0.69 +- 0.11 | psr 0.71 +- 0.23
+N=200 sigma=0.3 beta=0.2 tier=t2 | r1 rom 23.11 +- 0.13 | psr 23.12 +- 0.25 | r2 rom 33.06 +- 0.54 | psr 32.73 +- 1.00 | r3 rom 0.61 +- 0.08 | psr 0.62 +- 0.16
+N=200 sigma=0.6 beta=0.1 tier=t1 | r1 rom 28.64 +- 0.16 | psr 28.74 +- 0.25 | r2 rom 36.62 +- 2.04 | psr 34.27 +- 3.26 | r3 rom 3.03 +- 0.51 | psr 3.20 +- 1.03
+N=200 sigma=0.6 beta=0.1 tier=t2 | r1 rom 32.92 +- 0.15 | psr 33.02 +- 0.24 | r2 rom 36.50 +- 1.88 | psr 34.32 +- 3.06 | r3 rom 2.54 +- 0.43 | psr 2.69 +- 0.89
+N=200 sigma=0.6 beta=0.2 tier=t1 | r1 rom 16.77 +- 0.18 | psr 16.83 +- 0.28 | r2 rom 36.45 +- 1.23 | psr 35.00 +- 1.97 | r3 rom 2.73 +- 0.21 | psr 2.86 +- 0.41
+N=200 sigma=0.6 beta=0.2 tier=t2 | r1 rom 23.02 +- 0.14 | psr 23.07 +- 0.25 | r2 rom 33.46 +- 1.13 | psr 32.13 +- 1.83 | r3 rom 2.51 +- 0.17 | psr 2.63 +- 0.33
+N=200 sigma=0.9 beta=0.1 tier=t1 | r1 rom 28.38 +- 0.17 | psr 28.51 +- 0.26 | r2 rom 36.73 +- 2.34 | psr 33.24 +- 4.12 | r3 rom 5.18 +- 0.65 | psr 5.44 +- 1.35
+N=200 sigma=0.9 beta=0.1 tier=t2 | r1 rom 32.48 +- 0.16 | psr 32.62 +- 0.26 | r2 rom 36.65 +- 2.18 | psr 33.44 +- 3.84 | r3 rom 4.55 +- 0.58 | psr 4.83 +- 1.21
+N=200 sigma=0.9 beta=0.2 tier=t1 | r1 rom 16.78 +- 0.20 | psr 16.84 +- 0.29 | r2 rom 36.23 +- 1.43 | psr 34.09 +- 2.49 | r3 rom 5.00 +- 0.32 | psr 5.27 +- 0.64
+N=200 sigma=0.9 beta=0.2 tier=t2 | r1 rom 22.94 +- 0.15 | psr 23.00 +- 0.25 | r2 rom 33.25 +- 1.33 | psr 31.29 +- 2.30 | r3 rom 4.47 +- 0.28 | psr 4.72 +- 0.54
+summary over 32 cells: r1 25.54 +- 2.23 | r2 29.32 +- 2.27 | r3 2.04 +- 0.80 (mean rom over cells +- t*SE, df=31)
+
+=== order C -> T -> W : path empty -> C -> CT -> CWT ===
+N=50 sigma=0.0 beta=0.1 tier=t1 | r1 rom 29.30 +- 0.11 | psr 29.30 +- 0.23 | r2 rom -0.06 +- 0.05 | psr -0.06 +- 0.11 | r3 rom 19.92 +- 0.13 | psr 19.91 +- 0.28
+N=50 sigma=0.0 beta=0.1 tier=t2 | r1 rom 33.61 +- 0.13 | psr 33.61 +- 0.27 | r2 rom 0.07 +- 0.07 | psr 0.07 +- 0.15 | r3 rom 21.09 +- 0.10 | psr 21.09 +- 0.22
+N=50 sigma=0.0 beta=0.2 tier=t1 | r1 rom 17.22 +- 0.12 | psr 17.21 +- 0.25 | r2 rom 0.01 +- 0.03 | psr 0.01 +- 0.07 | r3 rom 25.33 +- 0.13 | psr 25.32 +- 0.26
+N=50 sigma=0.0 beta=0.2 tier=t2 | r1 rom 23.30 +- 0.14 | psr 23.30 +- 0.29 | r2 rom -0.07 +- 0.04 | psr -0.07 +- 0.08 | r3 rom 23.32 +- 0.16 | psr 23.31 +- 0.33
+N=50 sigma=0.3 beta=0.1 tier=t1 | r1 rom 29.15 +- 0.16 | psr 29.17 +- 0.32 | r2 rom 1.06 +- 1.39 | psr 0.19 +- 2.87 | r3 rom 20.39 +- 0.41 | psr 20.44 +- 0.87
+N=50 sigma=0.3 beta=0.1 tier=t2 | r1 rom 33.55 +- 0.17 | psr 33.52 +- 0.34 | r2 rom 1.15 +- 1.46 | psr 0.24 +- 2.96 | r3 rom 21.06 +- 0.46 | psr 21.13 +- 0.96
+N=50 sigma=0.3 beta=0.2 tier=t1 | r1 rom 17.14 +- 0.15 | psr 17.14 +- 0.30 | r2 rom 1.38 +- 1.24 | psr 0.61 +- 2.51 | r3 rom 25.15 +- 0.30 | psr 25.22 +- 0.62
+N=50 sigma=0.3 beta=0.2 tier=t2 | r1 rom 23.26 +- 0.15 | psr 23.25 +- 0.31 | r2 rom 1.15 +- 1.08 | psr 0.48 +- 2.17 | r3 rom 23.33 +- 0.26 | psr 23.39 +- 0.54
+N=50 sigma=0.6 beta=0.1 tier=t1 | r1 rom 29.02 +- 0.17 | psr 29.05 +- 0.32 | r2 rom 3.23 +- 2.91 | psr -0.22 +- 5.53 | r3 rom 21.25 +- 0.81 | psr 21.45 +- 1.70
+N=50 sigma=0.6 beta=0.1 tier=t2 | r1 rom 33.37 +- 0.18 | psr 33.33 +- 0.34 | r2 rom 3.53 +- 2.91 | psr 0.09 +- 5.55 | r3 rom 21.68 +- 0.84 | psr 21.92 +- 1.75
+N=50 sigma=0.6 beta=0.2 tier=t1 | r1 rom 17.17 +- 0.17 | psr 17.15 +- 0.31 | r2 rom 4.60 +- 2.43 | psr 1.70 +- 4.64 | r3 rom 24.98 +- 0.56 | psr 25.25 +- 1.13
+N=50 sigma=0.6 beta=0.2 tier=t2 | r1 rom 23.25 +- 0.15 | psr 23.24 +- 0.29 | r2 rom 4.29 +- 2.24 | psr 1.65 +- 4.15 | r3 rom 22.88 +- 0.53 | psr 23.19 +- 1.06
+N=50 sigma=0.9 beta=0.1 tier=t1 (REF) | r1 rom 28.73 +- 0.19 | psr 28.82 +- 0.33 | r2 rom 5.95 +- 4.12 | psr -0.72 +- 7.57 | r3 rom 21.95 +- 1.15 | psr 22.43 +- 2.42
+N=50 sigma=0.9 beta=0.1 tier=t2 | r1 rom 32.91 +- 0.18 | psr 32.93 +- 0.33 | r2 rom 6.39 +- 3.99 | psr -0.07 +- 7.46 | r3 rom 22.45 +- 1.11 | psr 22.98 +- 2.34
+N=50 sigma=0.9 beta=0.2 tier=t1 | r1 rom 17.20 +- 0.18 | psr 17.15 +- 0.31 | r2 rom 7.84 +- 3.47 | psr 2.34 +- 6.15 | r3 rom 24.91 +- 0.92 | psr 25.57 +- 1.75
+N=50 sigma=0.9 beta=0.2 tier=t2 | r1 rom 23.18 +- 0.15 | psr 23.18 +- 0.28 | r2 rom 7.81 +- 3.02 | psr 2.90 +- 5.50 | r3 rom 22.24 +- 0.83 | psr 22.95 +- 1.63
+N=200 sigma=0.0 beta=0.1 tier=t1 | r1 rom 29.00 +- 0.10 | psr 29.00 +- 0.21 | r2 rom 0.03 +- 0.03 | psr 0.03 +- 0.06 | r3 rom 34.79 +- 0.09 | psr 34.79 +- 0.19
+N=200 sigma=0.0 beta=0.1 tier=t2 | r1 rom 33.26 +- 0.08 | psr 33.26 +- 0.18 | r2 rom -0.09 +- 0.04 | psr -0.09 +- 0.09 | r3 rom 34.78 +- 0.09 | psr 34.77 +- 0.18
+N=200 sigma=0.0 beta=0.2 tier=t1 | r1 rom 16.80 +- 0.11 | psr 16.80 +- 0.23 | r2 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r3 rom 35.74 +- 0.10 | psr 35.73 +- 0.21
+N=200 sigma=0.0 beta=0.2 tier=t2 | r1 rom 23.09 +- 0.12 | psr 23.09 +- 0.24 | r2 rom 0.03 +- 0.02 | psr 0.03 +- 0.04 | r3 rom 32.79 +- 0.10 | psr 32.79 +- 0.21
+N=200 sigma=0.3 beta=0.1 tier=t1 | r1 rom 28.85 +- 0.12 | psr 28.87 +- 0.23 | r2 rom 1.46 +- 1.53 | psr 0.53 +- 2.80 | r3 rom 35.16 +- 0.24 | psr 35.19 +- 0.50
+N=200 sigma=0.3 beta=0.1 tier=t2 | r1 rom 33.20 +- 0.11 | psr 33.22 +- 0.21 | r2 rom 1.34 +- 1.52 | psr 0.39 +- 2.88 | r3 rom 34.88 +- 0.27 | psr 34.92 +- 0.56
+N=200 sigma=0.3 beta=0.2 tier=t1 | r1 rom 16.79 +- 0.14 | psr 16.81 +- 0.27 | r2 rom 1.97 +- 1.42 | psr 1.10 +- 2.54 | r3 rom 35.18 +- 0.38 | psr 35.28 +- 0.75
+N=200 sigma=0.3 beta=0.2 tier=t2 | r1 rom 23.11 +- 0.13 | psr 23.12 +- 0.25 | r2 rom 1.60 +- 1.18 | psr 0.87 +- 2.18 | r3 rom 32.39 +- 0.29 | psr 32.48 +- 0.57
+N=200 sigma=0.6 beta=0.1 tier=t1 | r1 rom 28.64 +- 0.16 | psr 28.74 +- 0.25 | r2 rom 4.65 +- 3.51 | psr 0.59 +- 5.55 | r3 rom 35.55 +- 0.60 | psr 35.77 +- 1.13
+N=200 sigma=0.6 beta=0.1 tier=t2 | r1 rom 32.92 +- 0.15 | psr 33.02 +- 0.24 | r2 rom 4.49 +- 3.32 | psr 0.61 +- 5.41 | r3 rom 35.21 +- 0.56 | psr 35.44 +- 1.07
+N=200 sigma=0.6 beta=0.2 tier=t1 | r1 rom 16.77 +- 0.19 | psr 16.83 +- 0.28 | r2 rom 6.04 +- 3.01 | psr 2.58 +- 4.61 | r3 rom 34.21 +- 0.94 | psr 34.71 +- 1.63
+N=200 sigma=0.6 beta=0.2 tier=t2 | r1 rom 23.02 +- 0.15 | psr 23.07 +- 0.25 | r2 rom 5.27 +- 2.58 | psr 2.27 +- 4.08 | r3 rom 31.53 +- 0.80 | psr 32.02 +- 1.36
+N=200 sigma=0.9 beta=0.1 tier=t1 | r1 rom 28.38 +- 0.17 | psr 28.51 +- 0.26 | r2 rom 5.93 +- 4.03 | psr -0.07 +- 7.00 | r3 rom 36.22 +- 0.74 | psr 36.56 +- 1.44
+N=200 sigma=0.9 beta=0.1 tier=t2 | r1 rom 32.48 +- 0.16 | psr 32.62 +- 0.26 | r2 rom 5.98 +- 3.90 | psr 0.23 +- 6.86 | r3 rom 35.69 +- 0.77 | psr 36.07 +- 1.50
+N=200 sigma=0.9 beta=0.2 tier=t1 | r1 rom 16.78 +- 0.20 | psr 16.84 +- 0.29 | r2 rom 8.26 +- 3.44 | psr 3.17 +- 5.82 | r3 rom 33.97 +- 1.21 | psr 34.74 +- 2.18
+N=200 sigma=0.9 beta=0.2 tier=t2 | r1 rom 22.94 +- 0.15 | psr 23.00 +- 0.25 | r2 rom 7.82 +- 2.81 | psr 3.60 +- 4.87 | r3 rom 30.82 +- 0.95 | psr 31.58 +- 1.68
+summary over 32 cells: r1 25.54 +- 2.23 | r2 3.22 +- 1.03 | r3 28.46 +- 2.22 (mean rom over cells +- t*SE, df=31)
+
+=== order W -> C -> T : path empty -> W -> CW -> CWT ===
+N=50 sigma=0.0 beta=0.1 tier=t1 | r1 rom 20.73 +- 0.12 | psr 20.73 +- 0.24 | r2 rom 29.07 +- 0.07 | psr 29.06 +- 0.14 | r3 rom -0.75 +- 0.03 | psr -0.75 +- 0.06
+N=50 sigma=0.0 beta=0.1 tier=t2 | r1 rom 25.05 +- 0.12 | psr 25.05 +- 0.25 | r2 rom 30.47 +- 0.09 | psr 30.47 +- 0.18 | r3 rom -0.47 +- 0.05 | psr -0.47 +- 0.11
+N=50 sigma=0.0 beta=0.2 tier=t1 | r1 rom 26.64 +- 0.13 | psr 26.63 +- 0.27 | r2 rom 15.82 +- 0.06 | psr 15.82 +- 0.12 | r3 rom -0.09 +- 0.02 | psr -0.09 +- 0.03
+N=50 sigma=0.0 beta=0.2 tier=t2 | r1 rom 26.92 +- 0.10 | psr 26.92 +- 0.20 | r2 rom 19.55 +- 0.07 | psr 19.55 +- 0.14 | r3 rom -0.10 +- 0.02 | psr -0.10 +- 0.05
+N=50 sigma=0.3 beta=0.1 tier=t1 | r1 rom 21.47 +- 1.37 | psr 20.64 +- 2.80 | r2 rom 28.70 +- 0.22 | psr 28.72 +- 0.46 | r3 rom 0.33 +- 0.56 | psr 0.40 +- 1.18
+N=50 sigma=0.3 beta=0.1 tier=t2 | r1 rom 25.56 +- 1.27 | psr 24.74 +- 2.60 | r2 rom 30.34 +- 0.21 | psr 30.36 +- 0.43 | r3 rom 0.00 +- 0.50 | psr 0.09 +- 1.05
+N=50 sigma=0.3 beta=0.2 tier=t1 | r1 rom 26.89 +- 0.92 | psr 26.30 +- 1.93 | r2 rom 15.63 +- 0.19 | psr 15.68 +- 0.39 | r3 rom 0.85 +- 0.28 | psr 0.89 +- 0.59
+N=50 sigma=0.3 beta=0.2 tier=t2 | r1 rom 27.33 +- 0.87 | psr 26.78 +- 1.81 | r2 rom 19.37 +- 0.24 | psr 19.44 +- 0.49 | r3 rom 0.73 +- 0.21 | psr 0.77 +- 0.45
+N=50 sigma=0.6 beta=0.1 tier=t1 | r1 rom 22.56 +- 2.82 | psr 19.26 +- 5.40 | r2 rom 28.16 +- 0.43 | psr 28.27 +- 0.87 | r3 rom 2.76 +- 1.03 | psr 3.00 +- 2.16
+N=50 sigma=0.6 beta=0.1 tier=t2 | r1 rom 26.66 +- 2.56 | psr 23.57 +- 4.92 | r2 rom 29.74 +- 0.41 | psr 29.86 +- 0.82 | r3 rom 2.32 +- 0.92 | psr 2.60 +- 1.96
+N=50 sigma=0.6 beta=0.2 tier=t1 | r1 rom 27.37 +- 1.89 | psr 25.11 +- 3.68 | r2 rom 15.37 +- 0.38 | psr 15.57 +- 0.73 | r3 rom 3.56 +- 0.48 | psr 3.69 +- 1.06
+N=50 sigma=0.6 beta=0.2 tier=t2 | r1 rom 27.83 +- 1.76 | psr 25.68 +- 3.49 | r2 rom 19.02 +- 0.49 | psr 19.30 +- 0.95 | r3 rom 3.06 +- 0.39 | psr 3.18 +- 0.88
+N=50 sigma=0.9 beta=0.1 tier=t1 (REF) | r1 rom 24.14 +- 3.86 | psr 17.89 +- 7.28 | r2 rom 27.21 +- 0.63 | psr 27.45 +- 1.23 | r3 rom 5.25 +- 1.38 | psr 5.79 +- 2.89
+N=50 sigma=0.9 beta=0.1 tier=t2 | r1 rom 28.16 +- 3.50 | psr 22.51 +- 6.55 | r2 rom 28.63 +- 0.59 | psr 28.90 +- 1.15 | r3 rom 5.00 +- 1.21 | psr 5.59 +- 2.56
+N=50 sigma=0.9 beta=0.2 tier=t1 | r1 rom 27.98 +- 2.61 | psr 23.62 +- 5.04 | r2 rom 15.00 +- 0.55 | psr 15.41 +- 1.03 | r3 rom 6.39 +- 0.62 | psr 6.77 +- 1.41
+N=50 sigma=0.9 beta=0.2 tier=t2 | r1 rom 28.45 +- 2.45 | psr 24.34 +- 4.76 | r2 rom 18.49 +- 0.70 | psr 19.07 +- 1.31 | r3 rom 5.57 +- 0.54 | psr 5.94 +- 1.25
+N=200 sigma=0.0 beta=0.1 tier=t1 | r1 rom 38.59 +- 0.07 | psr 38.58 +- 0.14 | r2 rom 25.01 +- 0.03 | psr 25.01 +- 0.07 | r3 rom -0.51 +- 0.01 | psr -0.51 +- 0.03
+N=200 sigma=0.0 beta=0.1 tier=t2 | r1 rom 39.79 +- 0.07 | psr 39.79 +- 0.14 | r2 rom 28.12 +- 0.05 | psr 28.12 +- 0.11 | r3 rom -0.68 +- 0.02 | psr -0.68 +- 0.04
+N=200 sigma=0.0 beta=0.2 tier=t1 | r1 rom 38.42 +- 0.10 | psr 38.41 +- 0.20 | r2 rom 13.25 +- 0.02 | psr 13.25 +- 0.05 | r3 rom -0.08 +- 0.00 | psr -0.08 +- 0.01
+N=200 sigma=0.0 beta=0.2 tier=t2 | r1 rom 38.58 +- 0.08 | psr 38.57 +- 0.18 | r2 rom 15.93 +- 0.03 | psr 15.93 +- 0.07 | r3 rom -0.08 +- 0.01 | psr -0.08 +- 0.02
+N=200 sigma=0.3 beta=0.1 tier=t1 | r1 rom 39.21 +- 1.00 | psr 38.61 +- 1.88 | r2 rom 24.69 +- 0.21 | psr 24.72 +- 0.42 | r3 rom 0.70 +- 0.27 | psr 0.73 +- 0.57
+N=200 sigma=0.3 beta=0.1 tier=t2 | r1 rom 40.33 +- 0.96 | psr 39.76 +- 1.80 | r2 rom 27.90 +- 0.23 | psr 27.94 +- 0.46 | r3 rom 0.24 +- 0.28 | psr 0.27 +- 0.60
+N=200 sigma=0.3 beta=0.2 tier=t1 | r1 rom 38.73 +- 0.67 | psr 38.32 +- 1.24 | r2 rom 13.12 +- 0.20 | psr 13.19 +- 0.38 | r3 rom 0.69 +- 0.11 | psr 0.71 +- 0.23
+N=200 sigma=0.3 beta=0.2 tier=t2 | r1 rom 38.87 +- 0.64 | psr 38.47 +- 1.20 | r2 rom 15.80 +- 0.23 | psr 15.88 +- 0.45 | r3 rom 0.61 +- 0.08 | psr 0.62 +- 0.16
+N=200 sigma=0.6 beta=0.1 tier=t1 | r1 rom 40.42 +- 2.15 | psr 37.91 +- 3.59 | r2 rom 24.09 +- 0.45 | psr 24.27 +- 0.83 | r3 rom 3.03 +- 0.51 | psr 3.20 +- 1.03
+N=200 sigma=0.6 beta=0.1 tier=t2 | r1 rom 41.58 +- 2.05 | psr 39.21 +- 3.41 | r2 rom 27.10 +- 0.52 | psr 27.31 +- 0.95 | r3 rom 2.54 +- 0.43 | psr 2.69 +- 0.89
+N=200 sigma=0.6 beta=0.2 tier=t1 | r1 rom 39.32 +- 1.41 | psr 37.63 +- 2.34 | r2 rom 12.84 +- 0.43 | psr 13.14 +- 0.74 | r3 rom 2.73 +- 0.21 | psr 2.86 +- 0.41
+N=200 sigma=0.6 beta=0.2 tier=t2 | r1 rom 39.44 +- 1.38 | psr 37.83 +- 2.26 | r2 rom 15.43 +- 0.52 | psr 15.81 +- 0.89 | r3 rom 2.51 +- 0.17 | psr 2.63 +- 0.33
+N=200 sigma=0.9 beta=0.1 tier=t1 | r1 rom 40.97 +- 2.49 | psr 37.26 +- 4.50 | r2 rom 23.23 +- 0.53 | psr 23.50 +- 0.99 | r3 rom 5.18 +- 0.65 | psr 5.44 +- 1.35
+N=200 sigma=0.9 beta=0.1 tier=t2 | r1 rom 42.25 +- 2.33 | psr 38.82 +- 4.21 | r2 rom 25.93 +- 0.60 | psr 26.25 +- 1.12 | r3 rom 4.55 +- 0.58 | psr 4.83 +- 1.21
+N=200 sigma=0.9 beta=0.2 tier=t1 | r1 rom 39.25 +- 1.67 | psr 36.74 +- 2.96 | r2 rom 12.65 +- 0.50 | psr 13.09 +- 0.90 | r3 rom 5.00 +- 0.33 | psr 5.27 +- 0.64
+N=200 sigma=0.9 beta=0.2 tier=t2 | r1 rom 39.40 +- 1.56 | psr 37.01 +- 2.85 | r2 rom 15.12 +- 0.61 | psr 15.67 +- 1.09 | r3 rom 4.47 +- 0.28 | psr 4.72 +- 0.54
+summary over 32 cells: r1 32.78 +- 2.62 | r2 21.59 +- 2.27 | r3 2.04 +- 0.80 (mean rom over cells +- t*SE, df=31)
+
+=== order W -> T -> C : path empty -> W -> WT -> CWT ===
+N=50 sigma=0.0 beta=0.1 tier=t1 | r1 rom 20.73 +- 0.12 | psr 20.73 +- 0.24 | r2 rom -1.23 +- 0.11 | psr -1.23 +- 0.24 | r3 rom 29.40 +- 0.08 | psr 29.40 +- 0.18
+N=50 sigma=0.0 beta=0.1 tier=t2 | r1 rom 25.05 +- 0.12 | psr 25.05 +- 0.25 | r2 rom -1.91 +- 0.15 | psr -1.91 +- 0.32 | r3 rom 31.45 +- 0.08 | psr 31.45 +- 0.16
+N=50 sigma=0.0 beta=0.2 tier=t1 | r1 rom 26.64 +- 0.13 | psr 26.63 +- 0.27 | r2 rom -0.27 +- 0.07 | psr -0.27 +- 0.15 | r3 rom 15.97 +- 0.04 | psr 15.97 +- 0.09
+N=50 sigma=0.0 beta=0.2 tier=t2 | r1 rom 26.92 +- 0.10 | psr 26.92 +- 0.20 | r2 rom -0.38 +- 0.08 | psr -0.38 +- 0.16 | r3 rom 19.78 +- 0.06 | psr 19.78 +- 0.12
+N=50 sigma=0.3 beta=0.1 tier=t1 | r1 rom 21.47 +- 1.36 | psr 20.64 +- 2.80 | r2 rom 1.06 +- 0.75 | psr 1.11 +- 1.58 | r3 rom 28.18 +- 0.28 | psr 28.18 +- 0.58
+N=50 sigma=0.3 beta=0.1 tier=t2 | r1 rom 25.56 +- 1.27 | psr 24.74 +- 2.60 | r2 rom -0.89 +- 0.77 | psr -0.80 +- 1.59 | r3 rom 30.96 +- 0.21 | psr 30.94 +- 0.42
+N=50 sigma=0.3 beta=0.2 tier=t1 | r1 rom 26.89 +- 0.93 | psr 26.30 +- 1.93 | r2 rom 0.46 +- 0.37 | psr 0.49 +- 0.78 | r3 rom 15.96 +- 0.25 | psr 16.00 +- 0.51
+N=50 sigma=0.3 beta=0.2 tier=t2 | r1 rom 27.33 +- 0.87 | psr 26.78 +- 1.81 | r2 rom 0.66 +- 0.32 | psr 0.70 +- 0.68 | r3 rom 19.42 +- 0.26 | psr 19.48 +- 0.53
+N=50 sigma=0.6 beta=0.1 tier=t1 | r1 rom 22.56 +- 2.75 | psr 19.26 +- 5.40 | r2 rom 4.70 +- 1.35 | psr 4.93 +- 2.85 | r3 rom 26.70 +- 0.44 | psr 26.72 +- 0.88
+N=50 sigma=0.6 beta=0.1 tier=t2 | r1 rom 26.66 +- 2.55 | psr 23.57 +- 4.92 | r2 rom 1.25 +- 1.27 | psr 1.53 +- 2.68 | r3 rom 30.50 +- 0.33 | psr 30.56 +- 0.62
+N=50 sigma=0.6 beta=0.2 tier=t1 | r1 rom 27.37 +- 1.89 | psr 25.11 +- 3.68 | r2 rom 3.36 +- 0.76 | psr 3.51 +- 1.61 | r3 rom 15.54 +- 0.40 | psr 15.68 +- 0.73
+N=50 sigma=0.6 beta=0.2 tier=t2 | r1 rom 27.83 +- 1.76 | psr 25.68 +- 3.49 | r2 rom 3.67 +- 0.58 | psr 3.82 +- 1.29 | r3 rom 18.52 +- 0.42 | psr 18.75 +- 0.79
+N=50 sigma=0.9 beta=0.1 tier=t1 (REF) | r1 rom 24.14 +- 3.89 | psr 17.89 +- 7.28 | r2 rom 6.96 +- 1.73 | psr 7.42 +- 3.60 | r3 rom 25.88 +- 0.46 | psr 26.06 +- 0.93
+N=50 sigma=0.9 beta=0.1 tier=t2 | r1 rom 28.16 +- 3.42 | psr 22.51 +- 6.55 | r2 rom 3.11 +- 1.64 | psr 3.68 +- 3.43 | r3 rom 30.02 +- 0.44 | psr 30.22 +- 0.82
+N=50 sigma=0.9 beta=0.2 tier=t1 | r1 rom 27.98 +- 2.67 | psr 23.62 +- 5.04 | r2 rom 6.43 +- 0.90 | psr 6.82 +- 1.99 | r3 rom 14.96 +- 0.54 | psr 15.31 +- 0.96
+N=50 sigma=0.9 beta=0.2 tier=t2 | r1 rom 28.45 +- 2.45 | psr 24.34 +- 4.76 | r2 rom 6.33 +- 0.81 | psr 6.74 +- 1.79 | r3 rom 17.83 +- 0.64 | psr 18.34 +- 1.13
+N=200 sigma=0.0 beta=0.1 tier=t1 | r1 rom 38.59 +- 0.07 | psr 38.58 +- 0.14 | r2 rom -1.26 +- 0.06 | psr -1.26 +- 0.12 | r3 rom 25.57 +- 0.05 | psr 25.57 +- 0.10
+N=200 sigma=0.0 beta=0.1 tier=t2 | r1 rom 39.79 +- 0.07 | psr 39.79 +- 0.14 | r2 rom -1.60 +- 0.06 | psr -1.61 +- 0.13 | r3 rom 28.78 +- 0.05 | psr 28.78 +- 0.11
+N=200 sigma=0.0 beta=0.2 tier=t1 | r1 rom 38.42 +- 0.10 | psr 38.41 +- 0.20 | r2 rom -0.21 +- 0.03 | psr -0.21 +- 0.06 | r3 rom 13.36 +- 0.03 | psr 13.36 +- 0.05
+N=200 sigma=0.0 beta=0.2 tier=t2 | r1 rom 38.58 +- 0.09 | psr 38.57 +- 0.18 | r2 rom -0.30 +- 0.02 | psr -0.30 +- 0.05 | r3 rom 16.12 +- 0.04 | psr 16.12 +- 0.07
+N=200 sigma=0.3 beta=0.1 tier=t1 | r1 rom 39.21 +- 1.00 | psr 38.61 +- 1.88 | r2 rom -0.42 +- 0.38 | psr -0.40 +- 0.81 | r3 rom 25.53 +- 0.26 | psr 25.56 +- 0.53
+N=200 sigma=0.3 beta=0.1 tier=t2 | r1 rom 40.33 +- 0.95 | psr 39.76 +- 1.80 | r2 rom -0.85 +- 0.35 | psr -0.82 +- 0.74 | r3 rom 28.68 +- 0.23 | psr 28.72 +- 0.46
+N=200 sigma=0.3 beta=0.2 tier=t1 | r1 rom 38.73 +- 0.66 | psr 38.32 +- 1.24 | r2 rom 0.81 +- 0.17 | psr 0.83 +- 0.35 | r3 rom 13.01 +- 0.20 | psr 13.07 +- 0.40
+N=200 sigma=0.3 beta=0.2 tier=t2 | r1 rom 38.87 +- 0.64 | psr 38.47 +- 1.20 | r2 rom 0.72 +- 0.15 | psr 0.74 +- 0.30 | r3 rom 15.71 +- 0.22 | psr 15.78 +- 0.43
+N=200 sigma=0.6 beta=0.1 tier=t1 | r1 rom 40.42 +- 2.16 | psr 37.91 +- 3.59 | r2 rom 1.83 +- 0.63 | psr 1.95 +- 1.33 | r3 rom 25.02 +- 0.52 | psr 25.21 +- 0.92
+N=200 sigma=0.6 beta=0.1 tier=t2 | r1 rom 41.58 +- 2.05 | psr 39.21 +- 3.41 | r2 rom 1.03 +- 0.58 | psr 1.15 +- 1.22 | r3 rom 28.22 +- 0.53 | psr 28.43 +- 0.98
+N=200 sigma=0.6 beta=0.2 tier=t1 | r1 rom 39.32 +- 1.42 | psr 37.63 +- 2.34 | r2 rom 3.20 +- 0.29 | psr 3.33 +- 0.60 | r3 rom 12.42 +- 0.43 | psr 12.71 +- 0.74
+N=200 sigma=0.6 beta=0.2 tier=t2 | r1 rom 39.44 +- 1.36 | psr 37.83 +- 2.26 | r2 rom 2.96 +- 0.27 | psr 3.08 +- 0.56 | r3 rom 15.04 +- 0.51 | psr 15.41 +- 0.88
+N=200 sigma=0.9 beta=0.1 tier=t1 | r1 rom 40.97 +- 2.48 | psr 37.26 +- 4.50 | r2 rom 3.92 +- 0.83 | psr 4.19 +- 1.73 | r3 rom 24.24 +- 0.51 | psr 24.47 +- 0.93
+N=200 sigma=0.9 beta=0.1 tier=t2 | r1 rom 42.25 +- 2.33 | psr 38.82 +- 4.21 | r2 rom 2.48 +- 0.82 | psr 2.70 +- 1.73 | r3 rom 27.50 +- 0.64 | psr 27.82 +- 1.17
+N=200 sigma=0.9 beta=0.2 tier=t1 | r1 rom 39.25 +- 1.67 | psr 36.74 +- 2.96 | r2 rom 5.67 +- 0.44 | psr 5.96 +- 0.87 | r3 rom 12.03 +- 0.46 | psr 12.44 +- 0.84
+N=200 sigma=0.9 beta=0.2 tier=t2 | r1 rom 39.40 +- 1.60 | psr 37.01 +- 2.85 | r2 rom 5.25 +- 0.39 | psr 5.50 +- 0.79 | r3 rom 14.42 +- 0.59 | psr 14.96 +- 1.06
+summary over 32 cells: r1 32.78 +- 2.62 | r2 1.77 +- 0.93 | r3 21.77 +- 2.39 (mean rom over cells +- t*SE, df=31)
+
+=== order T -> C -> W : path empty -> T -> CT -> CWT ===
+N=50 sigma=0.0 beta=0.1 tier=t1 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 29.26 +- 0.11 | psr 29.26 +- 0.24 | r3 rom 19.92 +- 0.13 | psr 19.91 +- 0.28
+N=50 sigma=0.0 beta=0.1 tier=t2 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 33.65 +- 0.14 | psr 33.65 +- 0.29 | r3 rom 21.09 +- 0.10 | psr 21.09 +- 0.22
+N=50 sigma=0.0 beta=0.2 tier=t1 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 17.22 +- 0.11 | psr 17.22 +- 0.24 | r3 rom 25.33 +- 0.13 | psr 25.32 +- 0.26
+N=50 sigma=0.0 beta=0.2 tier=t2 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 23.25 +- 0.14 | psr 23.25 +- 0.28 | r3 rom 23.32 +- 0.16 | psr 23.31 +- 0.33
+N=50 sigma=0.3 beta=0.1 tier=t1 | r1 rom 1.02 +- 1.88 | psr -0.13 +- 3.92 | r2 rom 29.19 +- 0.41 | psr 29.19 +- 0.84 | r3 rom 20.39 +- 0.41 | psr 20.44 +- 0.87
+N=50 sigma=0.3 beta=0.1 tier=t2 | r1 rom 1.53 +- 1.98 | psr 0.28 +- 4.03 | r2 rom 33.29 +- 0.37 | psr 33.30 +- 0.77 | r3 rom 21.06 +- 0.45 | psr 21.13 +- 0.96
+N=50 sigma=0.3 beta=0.2 tier=t1 | r1 rom 1.49 +- 1.58 | psr 0.49 +- 3.29 | r2 rom 17.05 +- 0.35 | psr 17.09 +- 0.73 | r3 rom 25.15 +- 0.30 | psr 25.22 +- 0.62
+N=50 sigma=0.3 beta=0.2 tier=t2 | r1 rom 1.23 +- 1.62 | psr 0.20 +- 3.36 | r2 rom 23.20 +- 0.46 | psr 23.26 +- 0.96 | r3 rom 23.33 +- 0.26 | psr 23.39 +- 0.54
+N=50 sigma=0.6 beta=0.1 tier=t1 | r1 rom 3.42 +- 3.77 | psr -1.02 +- 7.27 | r2 rom 28.88 +- 0.68 | psr 28.98 +- 1.38 | r3 rom 21.25 +- 0.81 | psr 21.45 +- 1.70
+N=50 sigma=0.6 beta=0.1 tier=t2 | r1 rom 3.77 +- 3.88 | psr -0.88 +- 7.43 | r2 rom 33.20 +- 0.70 | psr 33.30 +- 1.40 | r3 rom 21.68 +- 0.83 | psr 21.92 +- 1.75
+N=50 sigma=0.6 beta=0.2 tier=t1 | r1 rom 4.81 +- 3.13 | psr 1.03 +- 6.09 | r2 rom 16.99 +- 0.62 | psr 17.19 +- 1.27 | r3 rom 24.98 +- 0.56 | psr 25.25 +- 1.13
+N=50 sigma=0.6 beta=0.2 tier=t2 | r1 rom 4.80 +- 3.10 | psr 1.07 +- 5.99 | r2 rom 22.84 +- 0.75 | psr 23.08 +- 1.49 | r3 rom 22.88 +- 0.54 | psr 23.19 +- 1.06
+N=50 sigma=0.9 beta=0.1 tier=t1 (REF) | r1 rom 5.91 +- 5.16 | psr -2.37 +- 9.69 | r2 rom 28.75 +- 0.87 | psr 28.93 +- 1.71 | r3 rom 21.95 +- 1.16 | psr 22.43 +- 2.42
+N=50 sigma=0.9 beta=0.1 tier=t2 | r1 rom 5.82 +- 5.25 | psr -2.57 +- 9.76 | r2 rom 33.31 +- 0.89 | psr 33.50 +- 1.73 | r3 rom 22.45 +- 1.13 | psr 22.98 +- 2.34
+N=50 sigma=0.9 beta=0.2 tier=t1 | r1 rom 8.43 +- 4.21 | psr 1.50 +- 7.99 | r2 rom 16.67 +- 0.80 | psr 16.98 +- 1.64 | r3 rom 24.91 +- 0.92 | psr 25.57 +- 1.75
+N=50 sigma=0.9 beta=0.2 tier=t2 | r1 rom 8.61 +- 4.19 | psr 1.80 +- 7.88 | r2 rom 22.51 +- 1.02 | psr 22.97 +- 1.98 | r3 rom 22.24 +- 0.84 | psr 22.95 +- 1.63
+N=200 sigma=0.0 beta=0.1 tier=t1 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 29.02 +- 0.10 | psr 29.01 +- 0.22 | r3 rom 34.79 +- 0.09 | psr 34.79 +- 0.19
+N=200 sigma=0.0 beta=0.1 tier=t2 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 33.20 +- 0.08 | psr 33.20 +- 0.17 | r3 rom 34.78 +- 0.09 | psr 34.77 +- 0.18
+N=200 sigma=0.0 beta=0.2 tier=t1 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 16.80 +- 0.11 | psr 16.80 +- 0.23 | r3 rom 35.74 +- 0.10 | psr 35.73 +- 0.21
+N=200 sigma=0.0 beta=0.2 tier=t2 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 23.11 +- 0.12 | psr 23.11 +- 0.24 | r3 rom 32.79 +- 0.10 | psr 32.79 +- 0.21
+N=200 sigma=0.3 beta=0.1 tier=t1 | r1 rom 1.26 +- 1.94 | psr 0.08 +- 3.70 | r2 rom 28.99 +- 0.38 | psr 29.02 +- 0.78 | r3 rom 35.16 +- 0.24 | psr 35.19 +- 0.50
+N=200 sigma=0.3 beta=0.1 tier=t2 | r1 rom 1.35 +- 1.98 | psr 0.17 +- 3.70 | r2 rom 33.19 +- 0.35 | psr 33.21 +- 0.71 | r3 rom 34.88 +- 0.27 | psr 34.92 +- 0.56
+N=200 sigma=0.3 beta=0.2 tier=t1 | r1 rom 1.74 +- 1.71 | psr 0.69 +- 3.17 | r2 rom 16.99 +- 0.33 | psr 17.04 +- 0.67 | r3 rom 35.18 +- 0.38 | psr 35.28 +- 0.75
+N=200 sigma=0.3 beta=0.2 tier=t2 | r1 rom 1.73 +- 1.64 | psr 0.71 +- 3.11 | r2 rom 23.00 +- 0.42 | psr 23.07 +- 0.83 | r3 rom 32.39 +- 0.29 | psr 32.48 +- 0.57
+N=200 sigma=0.6 beta=0.1 tier=t1 | r1 rom 4.38 +- 4.26 | psr -0.53 +- 7.01 | r2 rom 28.84 +- 0.67 | psr 28.96 +- 1.32 | r3 rom 35.55 +- 0.60 | psr 35.77 +- 1.13
+N=200 sigma=0.6 beta=0.1 tier=t2 | r1 rom 4.12 +- 4.25 | psr -0.77 +- 7.05 | r2 rom 33.18 +- 0.71 | psr 33.31 +- 1.43 | r3 rom 35.21 +- 0.56 | psr 35.44 +- 1.07
+N=200 sigma=0.6 beta=0.2 tier=t1 | r1 rom 5.79 +- 3.56 | psr 1.57 +- 5.85 | r2 rom 16.99 +- 0.61 | psr 17.22 +- 1.21 | r3 rom 34.21 +- 0.95 | psr 34.71 +- 1.63
+N=200 sigma=0.6 beta=0.2 tier=t2 | r1 rom 5.79 +- 3.47 | psr 1.67 +- 5.78 | r2 rom 22.59 +- 0.82 | psr 22.93 +- 1.55 | r3 rom 31.53 +- 0.79 | psr 32.02 +- 1.36
+N=200 sigma=0.9 beta=0.1 tier=t1 | r1 rom 5.16 +- 4.93 | psr -2.22 +- 8.92 | r2 rom 28.96 +- 0.81 | psr 29.13 +- 1.63 | r3 rom 36.22 +- 0.75 | psr 36.56 +- 1.44
+N=200 sigma=0.9 beta=0.1 tier=t2 | r1 rom 4.88 +- 4.92 | psr -2.39 +- 8.89 | r2 rom 33.26 +- 0.84 | psr 33.46 +- 1.66 | r3 rom 35.69 +- 0.78 | psr 36.07 +- 1.50
+N=200 sigma=0.9 beta=0.2 tier=t1 | r1 rom 8.13 +- 4.06 | psr 1.97 +- 7.26 | r2 rom 16.90 +- 0.68 | psr 17.22 +- 1.35 | r3 rom 33.97 +- 1.21 | psr 34.74 +- 2.18
+N=200 sigma=0.9 beta=0.2 tier=t2 | r1 rom 8.55 +- 3.86 | psr 2.64 +- 7.02 | r2 rom 22.32 +- 1.01 | psr 22.84 +- 1.90 | r3 rom 30.82 +- 0.96 | psr 31.58 +- 1.68
+summary over 32 cells: r1 3.24 +- 1.04 | r2 25.52 +- 2.27 | r3 28.46 +- 2.22 (mean rom over cells +- t*SE, df=31)
+
+=== order T -> W -> C : path empty -> T -> WT -> CWT ===
+N=50 sigma=0.0 beta=0.1 tier=t1 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 19.75 +- 0.12 | psr 19.75 +- 0.26 | r3 rom 29.40 +- 0.09 | psr 29.40 +- 0.18
+N=50 sigma=0.0 beta=0.1 tier=t2 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 23.62 +- 0.15 | psr 23.62 +- 0.32 | r3 rom 31.45 +- 0.08 | psr 31.45 +- 0.16
+N=50 sigma=0.0 beta=0.2 tier=t1 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 26.44 +- 0.13 | psr 26.43 +- 0.26 | r3 rom 15.97 +- 0.05 | psr 15.97 +- 0.09
+N=50 sigma=0.0 beta=0.2 tier=t2 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 26.64 +- 0.10 | psr 26.64 +- 0.20 | r3 rom 19.78 +- 0.06 | psr 19.78 +- 0.12
+N=50 sigma=0.3 beta=0.1 tier=t1 | r1 rom 1.02 +- 1.88 | psr -0.13 +- 3.92 | r2 rom 21.51 +- 0.71 | psr 21.53 +- 1.48 | r3 rom 28.18 +- 0.28 | psr 28.18 +- 0.58
+N=50 sigma=0.3 beta=0.1 tier=t2 | r1 rom 1.53 +- 1.97 | psr 0.28 +- 4.03 | r2 rom 23.73 +- 0.79 | psr 23.76 +- 1.64 | r3 rom 30.96 +- 0.21 | psr 30.94 +- 0.42
+N=50 sigma=0.3 beta=0.2 tier=t1 | r1 rom 1.49 +- 1.57 | psr 0.49 +- 3.29 | r2 rom 26.12 +- 0.43 | psr 26.17 +- 0.90 | r3 rom 15.96 +- 0.25 | psr 16.00 +- 0.51
+N=50 sigma=0.3 beta=0.2 tier=t2 | r1 rom 1.23 +- 1.62 | psr 0.20 +- 3.36 | r2 rom 26.92 +- 0.46 | psr 26.98 +- 0.96 | r3 rom 19.42 +- 0.26 | psr 19.48 +- 0.53
+N=50 sigma=0.6 beta=0.1 tier=t1 | r1 rom 3.42 +- 3.75 | psr -1.02 +- 7.27 | r2 rom 23.59 +- 1.24 | psr 23.73 +- 2.63 | r3 rom 26.70 +- 0.44 | psr 26.72 +- 0.88
+N=50 sigma=0.6 beta=0.1 tier=t2 | r1 rom 3.77 +- 3.86 | psr -0.88 +- 7.43 | r2 rom 24.73 +- 1.28 | psr 24.90 +- 2.64 | r3 rom 30.50 +- 0.33 | psr 30.56 +- 0.62
+N=50 sigma=0.6 beta=0.2 tier=t1 | r1 rom 4.81 +- 3.16 | psr 1.03 +- 6.09 | r2 rom 26.27 +- 0.89 | psr 26.52 +- 1.85 | r3 rom 15.54 +- 0.40 | psr 15.68 +- 0.73
+N=50 sigma=0.6 beta=0.2 tier=t2 | r1 rom 4.80 +- 3.09 | psr 1.07 +- 5.99 | r2 rom 26.97 +- 0.83 | psr 27.26 +- 1.70 | r3 rom 18.52 +- 0.42 | psr 18.75 +- 0.79
+N=50 sigma=0.9 beta=0.1 tier=t1 (REF) | r1 rom 5.91 +- 5.19 | psr -2.37 +- 9.69 | r2 rom 24.98 +- 1.64 | psr 25.27 +- 3.37 | r3 rom 25.88 +- 0.46 | psr 26.06 +- 0.93
+N=50 sigma=0.9 beta=0.1 tier=t2 | r1 rom 5.82 +- 5.23 | psr -2.57 +- 9.76 | r2 rom 26.10 +- 1.62 | psr 26.45 +- 3.35 | r3 rom 30.02 +- 0.45 | psr 30.22 +- 0.82
+N=50 sigma=0.9 beta=0.2 tier=t1 | r1 rom 8.43 +- 4.26 | psr 1.50 +- 7.99 | r2 rom 26.41 +- 1.17 | psr 26.96 +- 2.40 | r3 rom 14.96 +- 0.54 | psr 15.31 +- 0.96
+N=50 sigma=0.9 beta=0.2 tier=t2 | r1 rom 8.61 +- 4.18 | psr 1.80 +- 7.88 | r2 rom 26.67 +- 1.22 | psr 27.27 +- 2.44 | r3 rom 17.83 +- 0.65 | psr 18.34 +- 1.13
+N=200 sigma=0.0 beta=0.1 tier=t1 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 37.81 +- 0.07 | psr 37.81 +- 0.15 | r3 rom 25.57 +- 0.05 | psr 25.57 +- 0.10
+N=200 sigma=0.0 beta=0.1 tier=t2 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 38.83 +- 0.07 | psr 38.82 +- 0.14 | r3 rom 28.78 +- 0.05 | psr 28.78 +- 0.11
+N=200 sigma=0.0 beta=0.2 tier=t1 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 38.29 +- 0.10 | psr 38.28 +- 0.21 | r3 rom 13.36 +- 0.03 | psr 13.36 +- 0.05
+N=200 sigma=0.0 beta=0.2 tier=t2 | r1 rom 0.00 +- 0.00 | psr 0.00 +- 0.00 | r2 rom 38.39 +- 0.08 | psr 38.39 +- 0.18 | r3 rom 16.12 +- 0.03 | psr 16.12 +- 0.07
+N=200 sigma=0.3 beta=0.1 tier=t1 | r1 rom 1.26 +- 1.96 | psr 0.08 +- 3.70 | r2 rom 38.17 +- 0.37 | psr 38.20 +- 0.77 | r3 rom 25.53 +- 0.26 | psr 25.56 +- 0.53
+N=200 sigma=0.3 beta=0.1 tier=t2 | r1 rom 1.35 +- 1.96 | psr 0.17 +- 3.70 | r2 rom 39.00 +- 0.38 | psr 39.02 +- 0.77 | r3 rom 28.68 +- 0.23 | psr 28.72 +- 0.46
+N=200 sigma=0.3 beta=0.2 tier=t1 | r1 rom 1.74 +- 1.70 | psr 0.69 +- 3.17 | r2 rom 38.15 +- 0.45 | psr 38.23 +- 0.90 | r3 rom 13.01 +- 0.20 | psr 13.07 +- 0.40
+N=200 sigma=0.3 beta=0.2 tier=t2 | r1 rom 1.73 +- 1.64 | psr 0.71 +- 3.11 | r2 rom 38.24 +- 0.43 | psr 38.32 +- 0.87 | r3 rom 15.71 +- 0.22 | psr 15.78 +- 0.43
+N=200 sigma=0.6 beta=0.1 tier=t1 | r1 rom 4.38 +- 4.18 | psr -0.53 +- 7.01 | r2 rom 38.83 +- 0.73 | psr 38.97 +- 1.47 | r3 rom 25.02 +- 0.53 | psr 25.21 +- 0.92
+N=200 sigma=0.6 beta=0.1 tier=t2 | r1 rom 4.12 +- 4.18 | psr -0.77 +- 7.05 | r2 rom 39.69 +- 0.75 | psr 39.83 +- 1.50 | r3 rom 28.22 +- 0.53 | psr 28.43 +- 0.98
+N=200 sigma=0.6 beta=0.2 tier=t1 | r1 rom 5.79 +- 3.55 | psr 1.57 +- 5.85 | r2 rom 37.65 +- 1.01 | psr 38.05 +- 1.89 | r3 rom 12.42 +- 0.42 | psr 12.71 +- 0.74
+N=200 sigma=0.6 beta=0.2 tier=t2 | r1 rom 5.79 +- 3.44 | psr 1.67 +- 5.78 | r2 rom 37.62 +- 1.00 | psr 38.03 +- 1.86 | r3 rom 15.04 +- 0.50 | psr 15.41 +- 0.88
+N=200 sigma=0.9 beta=0.1 tier=t1 | r1 rom 5.16 +- 4.93 | psr -2.22 +- 8.92 | r2 rom 40.20 +- 1.00 | psr 40.43 +- 1.97 | r3 rom 24.24 +- 0.51 | psr 24.47 +- 0.93
+N=200 sigma=0.9 beta=0.1 tier=t2 | r1 rom 4.88 +- 4.93 | psr -2.39 +- 8.89 | r2 rom 40.80 +- 0.97 | psr 41.03 +- 1.99 | r3 rom 27.50 +- 0.64 | psr 27.82 +- 1.17
+N=200 sigma=0.9 beta=0.2 tier=t1 | r1 rom 8.13 +- 4.13 | psr 1.97 +- 7.26 | r2 rom 37.63 +- 1.28 | psr 38.25 +- 2.42 | r3 rom 12.03 +- 0.46 | psr 12.44 +- 0.84
+N=200 sigma=0.9 beta=0.2 tier=t2 | r1 rom 8.55 +- 3.93 | psr 2.64 +- 7.02 | r2 rom 37.21 +- 1.23 | psr 37.86 +- 2.31 | r3 rom 14.42 +- 0.59 | psr 14.96 +- 1.06
+summary over 32 cells: r1 3.24 +- 1.04 | r2 31.78 +- 2.54 | r3 21.77 +- 2.39 (mean rom over cells +- t*SE, df=31)
+
+=== registered order C->W->T, reference cell detail ===
+levels (staleness, 30-seed mean): empty=0.030141 C=0.021482 CW=0.016644 CWT=0.015770
+registered levels (verdicts_v3.md): 0.03014 0.02148 0.01664 0.01577
+rungs rom: 28.73 / 22.52 / 5.25  (registered 28.7 / 22.5 / 5.2)
+rungs psr (alternate aggregation): 28.82 +- 0.33 / 17.05 +- 6.35 / 5.79 +- 2.89

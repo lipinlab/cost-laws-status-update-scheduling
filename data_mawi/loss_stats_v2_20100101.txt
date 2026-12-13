@@ -1,0 +1,5 @@
+file: data_mawi/201001011400.dump.gz  min_pkts=100
+tcp data segments: 4981485  flows seen: 226858  flows>=min_pkts: 3671
+pooled per-flow runs  clean: n=48555 mean=84.54 median=8 max=34701
+pooled per-flow runs  loss:  n=37631 mean=2.67 median=1 max=6644
+packet-scale GE (per-flow pooled): P(clean->loss)=0.01183  P(loss->clean)=0.37514

@@ -1,0 +1,26 @@
+[gates] OK: jsonl reproduction + eval_loop accounting bitwise
+[train] dqn64_lr1e3: wall=260s val_util=0.897741
+[train] dqn64_lr3e4: wall=258s val_util=0.820062
+[train] dqn128_lr1e3: wall=312s val_util=0.912850
+[train] dqn128_lr3e4: wall=318s val_util=0.924552
+[train] linear_lr1e3: wall=156s val_util=0.965022
+[val] dqn winner: dqn128_lr3e4 (0.924552)
+[eval] drl_dqn N=50 sigma=0.0 done (120)
+[eval] drl_dqn N=50 sigma=0.3 done (240)
+[eval] drl_dqn N=50 sigma=0.6 done (360)
+[eval] drl_dqn N=50 sigma=0.9 done (480)
+[eval] drl_dqn N=200 sigma=0.0 done (600)
+[eval] drl_dqn N=200 sigma=0.3 done (720)
+[eval] drl_dqn N=200 sigma=0.6 done (840)
+[eval] drl_dqn N=200 sigma=0.9 done (960)
+[eval] drl_dqn wall=264s
+[eval] drl_linear N=50 sigma=0.0 done (1080)
+[eval] drl_linear N=50 sigma=0.3 done (1200)
+[eval] drl_linear N=50 sigma=0.6 done (1320)
+[eval] drl_linear N=50 sigma=0.9 done (1440)
+[eval] drl_linear N=200 sigma=0.0 done (1560)
+[eval] drl_linear N=200 sigma=0.3 done (1680)
+[eval] drl_linear N=200 sigma=0.6 done (1800)
+[eval] drl_linear N=200 sigma=0.9 done (1920)
+[eval] drl_linear wall=102s
+OK: 1920 rows -> results_v3/scheduler_v3_drl.jsonl

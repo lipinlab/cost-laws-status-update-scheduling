@@ -1,0 +1,18 @@
+[gates] pairing gates (v3_drl.pairing_gates on results_v3)
+[gates] OK: jsonl reproduction + eval_loop accounting bitwise
+[selfcheck] pl_logp numpy/torch consistent
+ckpt steps=200000 val_util=0.855173 wall=146s
+progress ep=2000 steps=1000000 mean_r_last100=0.986337 wall=502s
+ckpt steps=1000000 val_util=0.987635 wall=553s
+progress ep=4000 steps=2000000 mean_r_last100=0.987255 wall=1015s
+progress ep=6000 steps=3000000 mean_r_last100=0.987780 wall=1465s
+progress ep=8000 steps=4000000 mean_r_last100=0.989095 wall=1923s
+progress ep=10000 steps=5000000 mean_r_last100=0.694667 wall=2376s
+ckpt steps=5000000 val_util=0.270126 wall=2424s
+progress ep=12000 steps=6000000 mean_r_last100=0.678442 wall=2893s
+progress ep=14000 steps=7000000 mean_r_last100=0.686028 wall=3338s
+progress ep=16000 steps=8000000 mean_r_last100=0.683934 wall=3798s
+progress ep=18000 steps=9000000 mean_r_last100=0.681402 wall=4250s
+progress ep=20000 steps=10000000 mean_r_last100=0.675942 wall=4695s
+ckpt steps=10000000 val_util=0.270126 wall=4742s
+ARM DONE ppo64_lr3e4 wall=4742s

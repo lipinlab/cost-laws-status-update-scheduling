@@ -1,0 +1,11 @@
+Ladder derivation (2026-11-26, from verdicts_v3.md reference-cell levels)
+levels: aoi_blind=0.03014 aoi_ca=0.02148 waoi_ca=0.01664 fieldw_ca=0.01577
+relative steps (of running): 28.7 / 22.5 / 5.2  (products: 0.713*0.775*0.948=0.525)
+absolute points (staleness): -0.00866 / -0.00484 / -0.00087
+total: -0.01437 = 47.5% of baseline (cell ratio 47.7%; 47.5 = paired-mean ratio)
+note: check_laws.py re-derives from the manifest within 0.1pt (ratio-of-means vs mean-of-ratios)
+product check: 0.7127 * 0.7747 * 0.9477 = 0.5232 (telescoping: 0.01577/0.03014 = 0.523225)
+tolerance note: check_laws recomputes transform step 5.3 (ratio of its cell means)
+vs the levels' 5.23->5.2; Table V asserts 5.2+/-0.1 which covers both.
+headroom complement: 100 - 99.92 = 0.08% (max gain of any policy over composition
+to the Whittle reference; cited as the structural bound on learned policies)

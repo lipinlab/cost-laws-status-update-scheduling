@@ -1,0 +1,13 @@
+# arm1 per-seed 95% CI 派生档 2026-12-11（B档 W5 加固）
+# 算法: 逐格 (fieldw_ca.util_mean - waoi_ca.util_mean)/max|util|（复刻 make_figs_b.marginal_by_sigma），seed 级均值 t 区间 (1.96 SE, n=30 paired seeds)
+# 源: results_real/runs_r3_arm1.jsonl；均值复现 gate 与 marginal_by_sigma_20261211.txt arm1 序列一致
+sigma=0.0: n=30 mean=-3.068e-05 CI95=[-3.130e-05,-3.007e-05]
+sigma=0.3: n=30 mean=-1.422e-05 CI95=[-5.423e-05,2.580e-05]
+sigma=0.6: n=30 mean=1.401e-04 CI95=[4.971e-05,2.305e-04]
+sigma=0.9: n=30 mean=4.827e-04 CI95=[3.082e-04,6.573e-04]
+
+## 稿引圆整映射（claim-trace 对账用，同 marginal_by_sigma 先例）
+sigma=0  : CI95 稿引圆整 -3.13e-5 / -3.01e-5
+sigma=0.3: CI95 稿引圆整 -5.4e-5 / +2.6e-5
+sigma=0.6: CI95 稿引圆整 +0.5e-4 / +2.3e-4
+sigma=0.9: CI95 稿引圆整 +3.1e-4 / +6.6e-4

@@ -1,0 +1,4 @@
+file: data_mawi/201001011400.dump.gz min_pkts=100 wrap-fixes=984
+flows with both runs: 1716
+P(clean->loss): median=0.01920 q25=0.00935 q75=0.06473 n=1716
+P(loss->clean): median=0.59686 q25=0.33793 q75=1.00000 n=1716

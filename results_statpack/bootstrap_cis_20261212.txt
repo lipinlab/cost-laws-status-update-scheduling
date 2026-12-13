@@ -1,0 +1,51 @@
+paired bootstrap, 10000 resamples, seed-blocked over 30 paired seeds (2026100700..29)
+reference cell N=50 sigma=0.9 beta=0.1 tier=t1; source = results_v3/scheduler_v3.jsonl + results_v3/whittle_ca.jsonl
+statpack generated 2026-12-12 (claim-trace 对账注记: paper_rounding 行 = 稿引圆整显示串)
+
+== headline ==
+paper_rounding: paired-seed mean-of-ratios cut 45.1 CI95 [42.4, 47.9] (per-seed sensitivity; note: earlier label claiming 47.5 for this estimator was wrong, mor point = 45.1)
+paper_rounding: ratio-of-means cut 47.7 CI95 [44.0, 51.1] (headline; the ladder rungs telescope to this)
+
+== ladder rungs (ratio-of-means) ==
+paper_rounding: rung channel awareness -28.7 percent CI95 [-29.1, -28.4]
+paper_rounding: rung task weighting -22.5 percent CI95 [-28.6, -15.3]
+paper_rounding: rung transform -5.2 percent CI95 [-8.0, -2.7]
+
+== arm levels (mean +- SE over 30 seeds) ==
+paper_rounding: arm aoi_blind 0.03014 SE 0.00202
+paper_rounding: arm aoi_ca 0.02148 SE 0.00146
+paper_rounding: arm waoi_ca 0.01664 SE 0.00048
+paper_rounding: arm fieldw_ca 0.01577 SE 0.00060
+
+== paired absolute deltas ==
+paper_rounding: delta aoi_blind-aoi_ca 0.00866 CI95 [0.00762, 0.00979]
+paper_rounding: delta aoi_ca-waoi_ca 0.00484 CI95 [0.00291, 0.00695]
+paper_rounding: delta waoi_ca-fieldw_ca 0.00087 CI95 [0.00046, 0.00131]
+
+== whittle (960 pairs) ==
+util ratio mean 0.0093
+paper_rounding: staleness gap composed-whittle 0.00080 CI95 [0.00075, 0.00085]
+paper_rounding: staleness ratio composed/whittle 1.082 CI95 [1.078, 1.085]
+paper_rounding: staleness gap at reference cell 0.00242
+
+== batch G main effects (percent cut, seed-block bootstrap 2000) ==
+paper_rounding: main_effect N=50 45.9 CI95 [43.7, 48.0]
+paper_rounding: main_effect N=200 54.3 CI95 [52.8, 55.8]
+paper_rounding: main_effect beta=0.1 52.6 CI95 [51.2, 53.8]
+paper_rounding: main_effect beta=0.2 45.7 CI95 [44.6, 46.7]
+paper_rounding: main_effect sigma=0.0 48.2 CI95 [48.1, 48.2]
+paper_rounding: main_effect sigma=0.3 48.8 CI95 [48.1, 49.5]
+paper_rounding: main_effect sigma=0.6 50.4 CI95 [48.9, 51.8]
+paper_rounding: main_effect sigma=0.9 51.6 CI95 [49.7, 53.2]
+paper_rounding: main_effect tier=t1 48.6 CI95 [47.2, 49.8]
+paper_rounding: main_effect tier=t2 51.3 CI95 [50.1, 52.4]
+
+== batch G sigma x N (percent cut, point) ==
+paper_rounding: interaction sigma=0.0 N=50 43.8
+paper_rounding: interaction sigma=0.0 N=200 52.6
+paper_rounding: interaction sigma=0.3 N=50 44.4
+paper_rounding: interaction sigma=0.3 N=200 53.3
+paper_rounding: interaction sigma=0.6 N=50 46.0
+paper_rounding: interaction sigma=0.6 N=200 54.7
+paper_rounding: interaction sigma=0.9 N=50 47.7
+paper_rounding: interaction sigma=0.9 N=200 55.5

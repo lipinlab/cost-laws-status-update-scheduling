@@ -1,0 +1,21 @@
+=== C1: identity control (gamma=0) ===
+  lam=0.995: mean|dU|=0.00e+00  max|dU|=0.00e+00  (n=480)
+  lam=0.999: mean|dU|=0.00e+00  max|dU|=0.00e+00  (n=480)
+  lam-cells identical at gamma=0: True
+=== C2: fieldw - decay_age (consolidation info), by gamma ===
+  g=1.0 lam=0.995: pooled dU=-0.00000 [-0.00000,-0.00000]  cells 2win/8loss/6over (of 16)
+  g=1.0 lam=0.999: pooled dU=-0.00000 [-0.00000,-0.00000]  cells 0win/2loss/14over (of 16)
+  g=2.0 lam=0.995: pooled dU=-0.00000 [-0.00000,-0.00000]  cells 3win/7loss/6over (of 16)
+  g=2.0 lam=0.999: pooled dU=-0.00000 [-0.00000,+0.00000]  cells 0win/3loss/13over (of 16)
+=== C3: attribution decomposition (pooled over lam, by gamma) ===
+  g=0.0: transform+d_knowledge=+0.00012  consolidation_info=+0.00000  total=+0.00012
+  g=1.0: transform+d_knowledge=+0.00020  consolidation_info=-0.00000  total=+0.00020
+  g=2.0: transform+d_knowledge=+0.00012  consolidation_info=-0.00000  total=+0.00012
+=== boundary: consolidation_info by sigma (gamma=2 pooled lam) ===
+  sigma=0.0: dU=-0.00000 [-0.00000,-0.00000] (n=480)
+  sigma=0.6: dU=-0.00000 [-0.00000,-0.00000] (n=480)
+=== boundary: consolidation_info by N/beta/tier (gamma=2, lam=0.999) ===
+  N=50 b=0.1: dU=-0.00000 [-0.00000,+0.00000]
+  N=50 b=0.2: dU=+0.00000 [-0.00000,+0.00000]
+  N=200 b=0.1: dU=-0.00000 [-0.00000,-0.00000]
+  N=200 b=0.2: dU=+0.00000 [-0.00000,+0.00000]

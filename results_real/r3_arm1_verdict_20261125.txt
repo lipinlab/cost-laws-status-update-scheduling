@@ -1,0 +1,9 @@
+cells=480 runs=2880  chan=fitge_r3 tier=t_real (blind-fitted)
+fieldw_ca cut vs aoib: overall=32.1%  by sigma=0.0:31.3% 0.3:31.5% 0.6:32.2% 0.9:33.3%
+transform marginal (fieldw-waoi) sigma=0.0: mean=-3.068e-05 se=2.25e-06 n=120
+transform marginal (fieldw-waoi) sigma=0.3: mean=-1.422e-05 se=1.88e-05 n=120
+transform marginal (fieldw-waoi) sigma=0.6: mean=1.401e-04 se=4.24e-05 n=120
+transform marginal (fieldw-waoi) sigma=0.9: mean=4.827e-04 se=8.09e-05 n=120
+ladder(N=50 s=0.9 b=0.1 t_real): aoib=0.0196 aoica=0.0189 waoica=0.0147 fieldwca=0.0142
+  steps: ch=3.5 w=21.5 transform=2.3 total=27.3
+done

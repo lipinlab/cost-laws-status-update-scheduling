@@ -1,0 +1,11 @@
+cells=480 runs=2880 chan=fitge+t_real fully-blind-triple
+fieldw_ca: cut=32.06%  n=480
+emd_ema: cut=27.06%  n=480
+hmm: cut=29.71%  n=480
+emd: cut=-107.96%  n=480
+recovery[ema] = 79.5%
+recovery[hmm] = 90.7%
+chain prediction = 28.2%
+done
+aggregate recovery[ema] = 84.4%
+chain-vs-direct gap = 1.1 pt (28.2 chain vs 27.06 direct)

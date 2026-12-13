@@ -1,0 +1,49 @@
+== syn (0.1/0.2) oracle cut=47.6%
+  fieldw_ca        cut= 47.63%  recovery= 100.0%
+  fieldw_hmm       cut= 33.90%  recovery=  71.2%
+  fieldw_hmm_mis   cut= 32.02%  recovery=  67.2%
+  fieldw_emd       cut=-532.60%  recovery=-1118.1%
+  fieldw_emd_ema   cut= 32.25%  recovery=  67.7%
+  emd_ema recovery by sigma: 0.0:66% 0.3:67% 0.6:68% 0.9:70% 
+  H_I2: hmm - hmm_mis = 1.88 points (bar <2)
+  H_I3 fieldw_hmm       t1: brier=0.1020 vs prior-base=0.1089
+  H_I3 fieldw_hmm       t2: brier=0.0646 vs prior-base=0.0672
+  H_I3 fieldw_hmm_mis   t1: brier=0.1475 vs prior-base=0.1089
+  H_I3 fieldw_hmm_mis   t2: brier=0.0940 vs prior-base=0.0672
+  H_I3 fieldw_emd       t1: brier=0.3561 vs prior-base=0.1089
+  H_I3 fieldw_emd       t2: brier=0.2385 vs prior-base=0.0672
+  H_I3 fieldw_emd_ema   t1: brier=0.1225 vs prior-base=0.1089
+  H_I3 fieldw_emd_ema   t2: brier=0.0746 vs prior-base=0.0672
+== load (0.132/0.135) oracle cut=51.2%
+  fieldw_ca        cut= 51.15%  recovery= 100.0%
+  fieldw_hmm       cut= 35.02%  recovery=  68.5%
+  fieldw_hmm_mis   cut= 33.08%  recovery=  64.7%
+  fieldw_emd       cut=-547.44%  recovery=-1070.3%
+  fieldw_emd_ema   cut= 33.48%  recovery=  65.5%
+  emd_ema recovery by sigma: 0.0:64% 0.3:65% 0.6:66% 0.9:67% 
+  H_I2: hmm - hmm_mis = 1.94 points (bar <2)
+  H_I3 fieldw_hmm       t1: brier=0.1146 vs prior-base=0.1225
+  H_I3 fieldw_hmm       t2: brier=0.0724 vs prior-base=0.0756
+  H_I3 fieldw_hmm_mis   t1: brier=0.1557 vs prior-base=0.1225
+  H_I3 fieldw_hmm_mis   t2: brier=0.0980 vs prior-base=0.0756
+  H_I3 fieldw_emd       t1: brier=0.3333 vs prior-base=0.1225
+  H_I3 fieldw_emd       t2: brier=0.2027 vs prior-base=0.0756
+  H_I3 fieldw_emd_ema   t1: brier=0.1336 vs prior-base=0.1225
+  H_I3 fieldw_emd_ema   t2: brier=0.0824 vs prior-base=0.0756
+== pkt (0.0192/0.59686) oracle cut=32.2%
+  fieldw_ca        cut= 32.18%  recovery= 100.0%
+  fieldw_hmm       cut= 30.30%  recovery=  94.1%
+  fieldw_hmm_mis   cut= 29.77%  recovery=  92.5%
+  fieldw_emd       cut=-384.41%  recovery=-1194.4%
+  fieldw_emd_ema   cut= 28.26%  recovery=  87.8%
+  emd_ema recovery by sigma: 0.0:89% 0.3:89% 0.6:88% 0.9:86% 
+  H_I2: hmm - hmm_mis = 0.53 points (bar <2)
+  H_I3 fieldw_hmm       t1: brier=0.0146 vs prior-base=0.0148
+  H_I3 fieldw_hmm       t2: brier=0.0091 vs prior-base=0.0091
+  H_I3 fieldw_hmm_mis   t1: brier=0.0179 vs prior-base=0.0148
+  H_I3 fieldw_hmm_mis   t2: brier=0.0112 vs prior-base=0.0091
+  H_I3 fieldw_emd       t1: brier=0.1834 vs prior-base=0.0148
+  H_I3 fieldw_emd       t2: brier=0.2520 vs prior-base=0.0091
+  H_I3 fieldw_emd_ema   t1: brier=0.0283 vs prior-base=0.0148
+  H_I3 fieldw_emd_ema   t2: brier=0.0158 vs prior-base=0.0091
+done

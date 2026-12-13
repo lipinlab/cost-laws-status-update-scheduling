@@ -1,0 +1,10 @@
+verdict_c1 (PREREG_C_20261212)
+best arm: dqn64_lr3e5 (final val 0.951206)
+composed val on same grid: 0.990674
+learner val on same grid: 0.951206
+H-C1a verdict: SUPPORTED (learner does not beat composed at 1e7 steps)
+reference cell (N=50 sigma=0.9 beta=0.1 t1, n=10 paired):
+learner-composed util diff mean=-0.060540 CI95=[-0.077421,-0.043660]
+H-C1a: learner beats composed at any checkpoint/cell? -> see curves + phaseb (report honestly)
+
+（claim-trace 对账注记：训练预算 1e7 steps = 20000 episodes x 500 steps，曲线见 curve_*.json 的 10000000 键。）

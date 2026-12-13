@@ -1,0 +1,5 @@
+joint MDP: N=2, k=1, fast-decay arms (truncation sound) grid=p3 nlam=600
+H=(2,2) t1 w=(1.0,1.0) amax=25: optimum=1.010485  whittle=1.010485  fieldw=1.002438  waoi=1.008630  random=0.608787  | whittle gap=0.000%  fieldw gap=0.796%
+H=(2,5) t1 w=(1.0,0.3) amax=25: optimum=0.757637  whittle=0.757387  fieldw=0.703332  waoi=0.756378  random=0.616827  | whittle gap=0.033%  fieldw gap=7.168%
+H=(5,5) t2 w=(1.0,1.0) amax=25: optimum=1.352491  whittle=1.351747  fieldw=1.349795  waoi=1.351523  random=0.777867  | whittle gap=0.055%  fieldw gap=0.199%
+H=(2,5) t2 w=(1.0,0.7) amax=25: optimum=0.908744  whittle=0.908254  fieldw=0.894894  waoi=0.905451  random=0.548998  | whittle gap=0.054%  fieldw gap=1.524%

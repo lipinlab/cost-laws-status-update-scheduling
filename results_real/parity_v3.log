@@ -1,0 +1,18 @@
+[sanity] OK: fieldw_blind == aoi_blind bitwise over 30 seeds (sigma=0, w uniform, blind arms).
+[scheduler_v3] N=50 sigma=0.0 seed=2026100700 done (24)
+[scheduler_v3] N=50 sigma=0.0 seed=2026100701 done (48)
+[scheduler_v3] N=50 sigma=0.3 seed=2026100700 done (72)
+[scheduler_v3] N=50 sigma=0.3 seed=2026100701 done (96)
+[scheduler_v3] N=50 sigma=0.6 seed=2026100700 done (120)
+[scheduler_v3] N=50 sigma=0.6 seed=2026100701 done (144)
+[scheduler_v3] N=50 sigma=0.9 seed=2026100700 done (168)
+[scheduler_v3] N=50 sigma=0.9 seed=2026100701 done (192)
+[scheduler_v3] N=200 sigma=0.0 seed=2026100700 done (216)
+[scheduler_v3] N=200 sigma=0.0 seed=2026100701 done (240)
+[scheduler_v3] N=200 sigma=0.3 seed=2026100700 done (264)
+[scheduler_v3] N=200 sigma=0.3 seed=2026100701 done (288)
+[scheduler_v3] N=200 sigma=0.6 seed=2026100700 done (312)
+[scheduler_v3] N=200 sigma=0.6 seed=2026100701 done (336)
+[scheduler_v3] N=200 sigma=0.9 seed=2026100700 done (360)
+[scheduler_v3] N=200 sigma=0.9 seed=2026100701 done (384)
+OK: 384 runs -> results_real/parity_v3/scheduler_v3.jsonl

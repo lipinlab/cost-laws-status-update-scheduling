@@ -1,0 +1,18 @@
+shape: (2016, 720)  demand block: (2016, 144)
+ODs fitted: 144
+ON(=good-like)  dwell: mean=7.80 median=2.0 std/mean=2.54 p95=31 max=330
+OFF(=bad-like)  dwell: mean=7.58 median=2.0 std/mean=2.59 p95=33 max=323
+per-OD P_leave_good: median=0.1151 q25=0.1009 q75=0.1409
+per-OD P_leave_bad:  median=0.1197 q25=0.1057 q75=0.1470
+synthetic GE: P_GB=0.1 (good dwell 10), P_BG=0.2 (bad dwell 5)
+Fano factor (pooled OD, k-bin aggregates):
+  k=   1: Fano median=413255.239
+  k=   2: Fano median=785910.095
+  k=   4: Fano median=1501579.584
+  k=   8: Fano median=2675793.921
+  k=  16: Fano median=4342436.057
+  k=  32: Fano median=7924654.226
+  k=  64: Fano median=14495356.851
+  k= 128: Fano median=20980555.015
+  k= 256: Fano median=17724448.105
+  k= 512: Fano median=4628910.061

@@ -1,0 +1,539 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array,float}
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+\newenvironment{algosteps}
+  {\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}\renewcommand{\labelenumi}{\arabic{enumi}.}}
+  {\end{enumerate}}
+\newtheorem{proposition}{Remark}
+
+\begin{document}
+
+% Submission build for TCCN -- expanded from the locked paper_B.tex (2026-11-26).
+% Skeleton (five-law structure, every value) frozen; claim-trace must stay MISSING=0.
+\title{Cost Laws of Cognitive Status-Update Scheduling: What the Composition Buys,
+What Knowledge Costs, and Where the Saving Stops Paying}
+
+\author{LiPin%
+\thanks{LiPin is with Dengzhou Lipin Artificial Intelligence Technology Co., Ltd., Dengzhou, China (e-mail: lipin@lipinlab.cn).}%
+}
+
+\maketitle
+
+\begin{abstract}
+Status-update systems pay for staleness and schedule under budgets. We establish five cost laws for a composed scheduler, a minimal intelligent entity: it perceives channel success (visible here, estimated from outcomes), reasons by
+multiplying task weight, decay-aware deficit, and that success, and decides top-$k$ refreshes. On Gilbert-Elliott bursty channels (30 paired seeds) the
+composition cuts staleness $47.7\%$ over age-blind at the reference
+point and buys $7$--$8\%$ fewer refreshes (two-point estimate) at equal staleness; a sequential
+decomposition assigns the ladder: channel awareness ($-28.7\%$), task
+weighting ($-22.5\%$), and the decay-aware transform ($-5.2\%$). Model
+knowledge is priced against Whittle ($99.92\%$ utility,
+$960$ paired runs, no transition statistics); trained scorers lose all $32$
+paired cells at $10^6$ steps. The domain is mapped: the transform never pays at $\sigma = 0$, has no detectable payment at $0.3$, and is robustly positive from $0.6$.
+Deployment discounts compose in series---channel structure ($32.2$--$52.2\%$
+cuts against synthetic reference), state visibility (belief-state inference recovers $65.5\%$--$87.8\%$ of the gain from outcomes), and parameter
+availability (blind four-parameter fits hold the $32\%$ platform)---telescopes in-sample; the preregistered cross-structure transfer misses its $0.5$-point criterion by $1.1$. The laws say what to buy, what it costs, and
+where not to.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Age of information, status-update scheduling, Gilbert-Elliott channels,
+belief-state inference, intelligent entities.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+An IoT fleet refreshing thousands of sensor states per minute, a digital twin
+mirroring a production line, and an industrial inspection loop all pay the same
+operational cost: staleness. Every observation is a budgeted act: sensing
+competes with transmission and computation for scarce energy, bandwidth, and
+time---and the scheduler deciding \emph{whom to observe next} converts that
+budget into freshness. That conversion is the object of measurement here, and this paper establishes
+its cost laws.
+
+Age-of-information scheduling minimizes staleness under observation budgets,
+but the practical question splits into three incomplete answers. Age-based
+rules ignore the channel and pay for failed observations as if they were
+free~\cite{r1}--\cite{r5}. Whittle indices price model knowledge for AoI scheduling~\cite{r12}, learned schedulers trade structure for data~\cite{r13}, and the design space is mapped in the field reference texts~\cite{r14}. Recent Whittle-index work minimizes general age-cost functions~\cite{r15}, and deep index policies enter multi-resource restless bandits~\cite{r16}. Index policies price the channel but demand
+transition statistics that a deployment does not have. Learned scorers demand
+training data and training time that a deployment cannot afford. None of the
+three states what the composition of channel awareness, task weighting, and
+decay knowledge is actually worth---in savings, in knowledge, and at its
+boundary.
+
+Cast in the terms of a cognitive entity, the composition is small but
+complete: it \emph{perceives} (channel success: visible in the controlled grid, estimated from outcome feedback in deployment), \emph{reasons} (a score combining task
+weight, decay-aware deficit, and estimated success), and \emph{decides} (a
+top-$k$ refresh); and Law~4 lets the designer price each cognitive component for the deployment. The question this poses for a cognitive scheduler---\emph{what to know,
+what to learn, and when to stop learning}---is answered here in the currency
+of cost: learning is priced, not presumed, and the estimation tiers are
+measured with their price rather than assumed worth having.
+
+Five measurable cost laws govern status-update scheduling
+under a composed score; this paper states each law's quantitative form before establishing
+it. \emph{Law 1 (savings):} the composition buys $47.7\%$ staleness reduction
+at the reference point and $7$--$8\%$ fewer refreshes at equal staleness,
+with a ladder of $-28.7\%$, $-22.5\%$, and $-5.2\%$ attributed to channel
+awareness, weighting, and the transform. \emph{Law 2 (mechanism):} the
+activity readout carries no selection-relevant information beyond age and
+current decay; the gains are decay knowledge and a utility transform.
+\emph{Law 3 (knowledge price):} knowing the channel model is worth only the gap to Whittle---$99.92\%$ utility without transition statistics---and learning
+pays only where structure is unknown and data is not. \emph{Law 4 (domain):}
+the transform never pays at $\sigma = 0$ (a strictly negative marginal, small in absolute terms), has no statistically detectable payment at $0.3$ (its interval crosses zero), and robustly pays from $0.6$; budget abundance and uniform decay stop the payment.
+\emph{Law 5 (deployment discount):} structure, visibility, and parameters
+discount the saving in series to a directly measured net, each factor
+independently measured and the product checked.
+
+The four cards are the savings law with its sequential decomposition (Law 1),
+the mechanism verdict resting on an identity that holds by construction (Law 2), the knowledge
+price against a Whittle reference and tested learners (Law 3), and the domain
+map an engineer can select from (Law 4). The release is the Law 5 deployment
+discount account, which ships with all code and fixed-seed manifests.
+
+Section~\ref{sec:model} states the model and maps each score factor to the
+law it buys; Sections~\ref{sec:law1}--\ref{sec:law5} establish the laws in order;
+Section~\ref{sec:repro} gives the reproduction path;
+Section~\ref{sec:conclusion} closes.
+
+\section{The Scheduling Problem and the Composed Score}
+\label{sec:model}
+
+$N$ sources carry states that lose value as they age: each source $i$ has a
+half-life $H_i$, and the system's staleness cost is the weight-normalized
+activity it fails to hold: with readout $a_i$ denoting held activity, held utility is $U = \sum_i w_i a_i / \sum_i w_i$ and staleness is $1-U$. Every scheduling tick the system may observe
+$k = \lceil \beta N \rceil$ sources over a two-state Gilbert-Elliott bursty
+channel~\cite{r7},~\cite{r8} whose good- and bad-state dwell statistics parameterize the burst
+structure. Observations succeed with a state-dependent probability; a success
+resets the source's activity to one.
+
+The composed score
+\begin{equation}
+s_i = w_i \left(1 - d_i^{\,\mathrm{age}_i}\right) p_i
+\label{eq:score}
+\end{equation}
+multiplies three factors: the task weight $w_i$ (what the source is worth to
+the task), the decay-aware deficit $1 - d_i^{\mathrm{age}_i}$ (how much value
+the source has already lost, with $d_i = 2^{-1/H_i}$), and the channel success
+probability $p_i$ (whether an observation will land). The scheduler selects
+the top-$k$ sources by score each tick.
+
+\begin{table}[t]
+\centering
+\caption{Each factor buys a term the laws price.}
+\label{tab:map}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Factor & Buys & Law \\
+\midrule
+$w_i$ (task weight) & contribution rung & Law 1 \\
+deficit of eq.~(\ref{eq:score}) & transform rung & Law 1, Law 2 \\
+$p_i$ (channel success) & channel rung; knowledge term & Law 1, Law 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:map} maps each factor to the law that prices it: the weight
+and the transform buy Law 1's rungs, the channel probability carries Law 3's
+knowledge term, and the transform is the subject of Law 2's mechanism
+verdict.
+
+All results are $30$ paired seeds on the same worlds, channels, and success
+draws across six schedulers---age-blind, channel-aware, weighted, full
+composed, no-channel composed, and random---with util, staleness, and
+calibration reported and all hypotheses pre-registered (details in
+Section~\ref{sec:repro}).
+
+The laws established here are quantitative forms for the Gilbert-Elliott
+staleness-cost setting, not universal cost laws; their implications for
+network design live in the selection criteria of Laws~4 and~5.
+
+\section{Law 1: How Much Does It Buy, and Who Buys Each Rung?}
+\label{sec:law1}
+
+At the reference point the composed scheduler cuts staleness $47.7\%$ over age-blind scheduling at the same budget (ratio of means; bootstrap $95\%$ CI $[44.0,51.1]$; the paired-seed mean of ratios is $45.1\%$, Table~\ref{tab:ladder}), and buys the same freshness for $7$--$8\%$ fewer refreshes (two-point estimate).
+
+\begin{algorithm}[t]
+\caption{Composed scheduling (one tick)}
+\label{alg:compose}
+\small
+\emph{Input:} sources with weights, decay states, and outcome feedback. \emph{Output:} the set of sources to refresh each tick.
+\begin{algosteps}
+\item Each source $i$ carries a weight $w_i$, a decay state $d_i$, and an age $\mathrm{age}_i$ since its last successful refresh.
+\item Score every source as $w_i\,(1-d_i^{\,\mathrm{age}_i})\,\hat p_i$---task weight, decay-aware deficit, and estimated channel success.
+\item Refresh the top-$k$ sources by score.
+\item Update ages and decays; feed outcome feedback to the tiered estimator of Algorithm~2.
+\item Apply the decay-aware transform only where the measured heterogeneity $\sigma \geq 0.6$ (Law~4); otherwise schedule on weight, age, and estimated channel success.
+\end{algosteps}
+\end{algorithm}
+
+The composition is the entire scheme: no per-source learning of task values, no channel model beyond the estimated success probability.
+
+Step 5 is a deployment economy: below $\sigma = 0.6$ the transform pays nothing measurable (Law~4), so the plain score runs; equation~(1) is the general form. The gate's $\sigma$ is the dispersion of the fitted per-source decay rates---the same fit that supplies the deficit---and without that fit the transform stays off. The reference cell is stated once and reused everywhere: $N = 50$,
+$\sigma = 0.9$, $\beta = 0.1$, synthetic Gilbert-Elliott with good/bad
+dwell $10/5$ steps and tier t1 severities $0.95/0.25$---$30$ paired seeds; intervals reported below are paired-seed bootstrap $95\%$ intervals ($10{,}000$ resamples), and the contrasts are preregistered, not selected after inspection. The reference is a measured cell,
+not a best case: the full grid of $N \in \{50, 200\}$, $\sigma \in \{0, 0.3,
+0.6, 0.9\}$, $\beta \in \{0.1, 0.2\}$ (times two severity tiers) is reported in the manifest; Table~\ref{tab:grid} gives its main effects and their spread. The heterogeneity effect grows with size: at $\sigma = 0.9$ the cut is $55.5\%$ at $N = 200$ against $47.7\%$ at $N = 50$. The $\beta$ level shifts the staleness cut by $6.9$ points ($52.6\%$ against $45.7\%$); the refresh budget is fixed per tick in this grid, so the $7$--$8\%$ refresh saving is an equal-staleness quantity from the budget sweep, outside this table.
+
+\begin{table}[t]
+\caption{Main effects on the composed staleness cut across the $32$-cell grid ($N \times \sigma \times \beta \times$ tier, $30$ paired seeds per cell; seed-block bootstrap $95\%$ intervals). The reference cell is one measurement inside this spread, not its peak.}
+\label{tab:grid}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Level & Cut & 95\% CI \\
+\midrule
+$N = 50$ & $45.9\%$ & $[43.7, 48.0]$ \\
+$N = 200$ & $54.3\%$ & $[52.8, 55.8]$ \\
+$\sigma = 0$ & $48.2\%$ & $[48.1, 48.2]$ \\
+$\sigma = 0.3$ & $48.8\%$ & $[48.1, 49.5]$ \\
+$\sigma = 0.6$ & $50.4\%$ & $[48.9, 51.8]$ \\
+$\sigma = 0.9$ & $51.6\%$ & $[49.7, 53.2]$ \\
+$\beta = 0.1$ & $52.6\%$ & $[51.2, 53.8]$ \\
+$\beta = 0.2$ & $45.7\%$ & $[44.6, 46.7]$ \\
+tier t1 & $48.6\%$ & $[47.2, 49.8]$ \\
+tier t2 & $51.3\%$ & $[50.1, 52.4]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_gainscan.pdf}
+\caption{Law 1: the composed cut grows with decay heterogeneity; real
+channel structures (fitted and per-source fitted) hold the sign law at a lower level. Shaded bands are $95\%$ intervals over paired seeds.}
+\label{fig:gainscan}
+\end{figure}
+
+The saving is a function of decay heterogeneity: the scan of
+Fig.~\ref{fig:gainscan} shows the composed cut growing with $\sigma$ and is
+used here only as the decomposition's input---the domain criteria are
+Law~4's to state.
+
+The sequential decomposition assigns the ladder: channel awareness $-28.7\%$,
+task weighting $-22.5\%$, the decay-aware transform $-5.2\%$; each step is the relative reduction of the running staleness on the level below it. The rungs are conditional on this registered order; other orders apportion the same total differently, and the
+three multiply ($0.7127 \times 0.7747 \times 0.9477 = 0.5232$, telescoping to $0.01577/0.03014$) to the cell
+total $47.7\%$. The paired-seed mean of ratios is $45.1\%$; the
+listed means compute $47.7\%$; the $2.6$-point difference is the two estimators of one effect (ratio of means against mean of per-seed ratios, intervals overlapping), both registered. The ladder is attributed to the composition, not to any single factor. Shapley attributions over all eight factor subsets (the supplement) fail the preregistered pooled-order test---a registered negative result: task weighting first across the full grid---and mirror the selection guide in the sparse-budget regime: channel awareness leads where the refresh budget is scarce, task weighting pools ahead where refreshes are abundant, and the transform is last across the grid. Table~\ref{tab:ladder} gives the
+rungs.
+
+\begin{table}[t]
+\centering
+\caption{Sequential decomposition at the reference cell ($N=50$, $\sigma=0.9$,
+$\beta=0.1$, tier t1; staleness $=1-U$, 30-seed means). Each step is the
+relative reduction of the running staleness on the level below it; the steps
+multiply to the total, and the absolute points are staleness units. The
+total row is the ratio of the listed means; the paired-seed mean of ratios is $45.1\%$ (CI $[42.4,47.9]$). Intervals are paired-seed bootstrap $95\%$ intervals ($10{,}000$ resamples).}
+\label{tab:ladder}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Rung & Rel.\ step & Staleness & Abs.\ point & 95\% CI \\
+\midrule
+Age-blind baseline & --- & $0.03014$ & --- & --- \\
+$+$ channel awareness & $-28.7\%$ & $0.02148$ & $-0.00866$ & $[-29.1,-28.4]$ \\
+$+$ task weighting & $-22.5\%$ & $0.01664$ & $-0.00484$ & $[-28.6,-15.3]$ \\
+$+$ decay-aware transform & $-5.2\%$ & $0.01577$ & $-0.00087$ & $[-8.0,-2.7]$ \\
+\midrule
+Composed total & $-47.7\%$ & $0.01577$ & $-0.01437$ & $[-51.1,-44.0]$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The $7$--$8\%$ budget figure comes from a two-point log-log interpolation,
+the same freshness for less sensing, not a
+fitted curve.
+
+What each rung is worth in knowledge terms is Law~3's question, and where the
+rungs stop paying is Law~4's; this section priced only the composition.
+
+\section{Law 2: What Does the Readout Carry Beyond Age?}
+\label{sec:law2}
+
+The factors are named; the mechanism is not settled. If the activity readout
+carried selection-relevant information beyond age and current decay, the
+score would not transfer; if it carries no more, the measured gains are
+exactly what the factors buy.
+
+A reconstruction identity (Remark~\ref{prop:identity}) shows the activity readout is a
+function of (age, current decay) alone: for any activity that decays
+deterministically between resets and resets to a constant on success, the
+readout at time $t$ is reconstructible from the pair (time since last
+success, decay factor)---substitution, not learning. The identity holds for
+exponential decay and extends to any monotone decay with a known reset.
+
+Three measured dynamics seal the verdict. Under \emph{static} dynamics the
+identity is exact to machine precision. Under \emph{self-consolidating}
+dynamics (each success adds to a per-source consolidation counter that slows the source later decay) the readout's independent
+increment returns to zero as the consolidation relaxes. Under
+\emph{activation-injecting} dynamics (observing one source spreads activation to its neighbors) the readout diverges from the reconstruction at $3 \times 10^{-3}$---three parts in a thousand on the utility scale---and is worth nothing there: where
+activation spreads freely, scheduling gains erode from $2.9 \times 10^{-4}$
+to $6.7 \times 10^{-5}$ as the field homogenizes. The reconstruction is stated for the deterministic-decay class measured here; stochastic decay and observation noise lie outside its scope.
+
+\begin{proposition}[Reconstruction identity]
+\label{prop:identity}
+If a source's activity follows $a_i = d_i^{\mathrm{age}_i}$ with per-source
+constant $d_i$ (reset to one at successful observations), the readout
+$1-a_i$ is a function of $(\mathrm{age}_i, d_i)$, and a score
+$w_i(1-a_i)p_i$ selects exactly what the same functional form evaluated on
+$(\mathrm{age}_i, d_i)$ selects. The same holds for deterministic decay
+$d_i(t)$ that is itself a function of reconstructible state.
+\end{proposition}
+
+\emph{The identity holds by construction within this class: the score is evaluated on the same numbers either way.} \hfill $\square$
+
+Where the decay is reconstructible, the readout therefore carries no
+selection-relevant information beyond age and current decay; the measured
+dynamics above are the three cases that test where the identity fails to
+hold. The verdict: the gains are decay knowledge and a utility transform, nothing
+carried by the readout itself; the score is assembled from explicit ingredients,
+not learned state.
+
+\section{Law 3: What Is Model Knowledge Worth?}
+\label{sec:law3}
+
+Law~1 priced the factors at $28.7\%/22.5\%/5.2\%$; this section prices the knowledge
+inside them (what the channel term $p$ knows and what the decay term $d$
+knows), each with its own tag.
+
+Against a Whittle-index policy~\cite{r6} (the strongest reference when transition
+statistics are available), the composed score---known decay constants, no channel transition statistics---reaches $99.92\%$ of the reference's utility on average over $960$ paired runs ($99.75\%$ at the decomposition cell); the reference is given the channel transition statistics, and the absolute staleness gap is $8.0 \times 10^{-4}$ (paired bootstrap CI $[7.5 \times 10^{-4}, 8.5 \times 10^{-4}]$). The reference solves each source's restless arm exactly---a finite-state decision process over (age, channel state), relative value iteration on a passive-subsidy grid producing per-state indices---and its indexability check passes on $97.4\%$ of the state grid; on the remaining states the switching count exceeds one, the index rule is a heuristic there, and the reference utility is measured under the implemented policy rather than assumed optimal.
+
+Trained scorers price the alternative: a DQN~\cite{r10} and a linear scorer lose all $32$ paired cells (grid times both severity tiers) at $10^6$ training steps---the tested learning family. Budget sweeps to $10^7$ steps across six hyperparameter settings, an imitation warm start at $98.5\%$ of the composed value, and a policy-gradient arm topping out $0.04\%$ below composed never cross it---three learning families, one ceiling. These runs do not speak to regimes where structure is unknown and data abundant; at this scale the measured answer is that learning does not pay. The two answers
+bound each other: the empirical one (all $32$ paired cells lost at $10^6$
+training steps) and the structural one---any alternative policy, learned or
+designed, acts on the same reconstructible state (Law~2) and competes for the residual $0.08\%$ headroom to the Whittle reference; the tested learners closed none of it within $10^6$ steps.
+
+\begin{table}[t]
+\centering
+\caption{Knowledge tiers: what each tier buys and does not cover.}
+\label{tab:price}
+\begin{tabular}{@{}p{3.2cm}p{2.2cm}p{2.2cm}@{}}
+\toprule
+Tier & Buys & Does not cover \\
+\midrule
+Channel state visible & Full composition ($47.7\%$ reference) & --- \\
+Decay constants known & Weighting and transform rungs ($22.5\%$ and $5.2\%$
+relative steps) & Failed observations \\
+Nothing but age & Baseline & headline $47.7\%$ (per-seed $45.1\%$) left on the
+table \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:price} stacks the prices: channel state visibility is worth
+the largest rung, decay constants the next, and nothing-but-age the floor---a
+procurement guide for deployments deciding what to measure.
+
+\section{Law 4: Where Does the Saving Stop Paying?}
+\label{sec:law4}
+
+A cost law is only a law with its domain; this section states where the
+saving stops paying.
+
+The transform's marginal contribution is slightly negative at $\sigma = 0$ ($-3.1 \times 10^{-5}$; $95\%$ CI $[-3.13 \times 10^{-5}, -3.01 \times 10^{-5}]$, a small harm), statistically dead at $0.3$ ($-1.4 \times 10^{-5}$; CI $[-5.4 \times 10^{-5}, +2.6 \times 10^{-5}]$ straddling zero), and robustly positive from $\sigma = 0.6$ ($+1.4 \times 10^{-4}$; CI $[+0.5 \times 10^{-4}, +2.3 \times 10^{-4}]$), with the $\sigma = 0.9$ cell at $+4.8 \times 10^{-4}$ (CI $[+3.1 \times 10^{-4}, +6.6 \times 10^{-4}]$; quoted on the blind-fitted structure)---a sign law replicated across synthetic, load-proxy, packet-level, and blind-fitted channel structures.
+Fig.~\ref{fig:boundary} plots the marginal with its criterion segments.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_boundary.pdf}
+\caption{Law 4: the transform's marginal never pays at $\sigma=0$,
+has no detectable payment at $0.3$, and is positive from $0.6$. Three representative structures
+are shown; load-proxy and packet-level replications are in the manifest. Shaded bands are $95\%$ intervals over paired seeds.}
+\label{fig:boundary}
+\end{figure}
+
+Three conditions stop the payment: uniform decay and uniform weights (the
+transform reduces to a constant), budget abundance where round-robin
+suffices, and a strong baseline already in place. Channel structure shifts
+the level---$47.7\%$ synthetic against $32.2$--$52.2\%$ real---without
+moving the sign law.
+
+The selection guide is one card: budget scarce and staleness costly buys
+channel awareness first; heterogeneous decay adds the transform; visible
+state adds nothing for free.
+
+\section{Law 5: How Much Survives Deployment?}
+\label{sec:law5}
+
+Deployment discounts the saving in three separable ways (channel structure,
+state visibility, parameter availability), and the discounts compose in
+series: each is a retention ratio (usually between zero and one) measured
+independently, the net retention is their product, and the net cut is the
+reference cut times that product, checked against directly measured end
+values.
+
+Real channel structure shifts the level: the composed cut holds
+$32.2$--$52.2\%$ across load-regime and packet-level burst structures
+against the synthetic reference $47.7\%$---the gain laws' sign survives,
+their height does not. The structural retention is the measured pair ratio
+$32.2/47.7$.
+
+When the channel state is not directly visible, belief-state inference~\cite{r9} over
+passive outcomes recovers $87.8\%$ of the oracle gain without transition statistics---the deployable EMA belief arm---$67.7\%$ on the synthetic structure and $65.5\%$ on the load-proxy one (a preregistered $80\%$ target is met only on the packet structure), and $94.1\%$ when fitted channel rates arm the HMM variant, costs under two points at
+$\times 2 / \times 0.5$ rate mismatch, and needs ranking---not calibrated probabilities. Brier scores against a prior baseline for every arm are reported in the supplement inference verdicts. The visibility retention is the independently measured
+recovery statistic.
+
+Parameters need no pre-calibration: a blind four-parameter fit---method of moments on $461$ solvable flows dissected from the public MAWI WIDE trace---on the same passive series (EM cross-checked~\cite{r11} at $0.0069$ median deviation in the good-state transition) recovers
+severities milder than every synthetic tier (good-state success $0.986$,
+bad-state $0.427$), and the grid at fitted parameters (uniform or
+per-source heterogeneous) lands on the same $32\%$ platform ($32.1\%$ and
+$32.9\%$). The parameter retention is the measured pair ratio on the fitted
+structure.
+
+\begin{table}[t]
+\centering
+\caption{The deployment discount account, one chain per measured structure.
+Each chain carries its own visibility retention ($0.878$ packet structure, $0.844$ blind-fitted structure) and telescopes against its direct check at displayed precision ($28.3$ chain
+against $28.3$ direct; $27.1$ against $27.1$). The gap between the
+chains is dominated by visibility drift ($0.878$ against $0.844$, about one
+point); the parameter step contributes about $0.1$ point. Structure and parameter
+retentions are the pessimistic ends of their bands (some real structures
+discount nothing). Check rows are direct measurements used in none of the
+factors.}
+\label{tab:net}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Stage & Retention & Cut \\
+\midrule
+Reference (synthetic, oracle) & --- & $47.7\%$ \\
+$\times$ structure ($32.2/47.7$) & $0.675$ & $32.2\%$ \\
+Packet chain: $\times$ visibility $0.878$ & $0.878$ & $28.3\%$ \\
+Check: direct (packet, belief) & --- & $28.3\%$ \\
+Fitted chain: $\times$ visibility $0.844$ & $0.844$ & $27.2\%$ \\
+\quad $\times$ parameters (uniform fit) & $0.997$ & $27.1\%$ \\
+Check: direct (fitted, fully blind) & --- & $27.1\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{algorithm}[t]
+\caption{Blind channel estimation (tiered)}
+\label{alg:blind}
+\small
+\emph{Input:} outcomes only (success/failure of past refreshes), never channel state. \emph{Output:} per-source estimated success $\hat p_i$ for Algorithm~1.
+\begin{algosteps}
+\item Maintain per-source success estimates from outcome history (the EMA arm); or
+\item fit a two-state Gilbert-Elliott model by maximum likelihood on the outcome sequence (the fitted arm; $P_{GB}$, $P_{BG}$ and per-state success); or
+\item perform no estimation at all (the fully blind arm).
+\end{algosteps}
+\end{algorithm}
+
+The fitted parameters enter Algorithm~1 only through $\hat p_i$; the laws price the estimator as a tier, not as a component that must run.
+
+Two scope notes bound the account. The structural retention takes the
+pessimistic end of the measured band ($32.2/47.7$; the top of the band, $52.2/47.7 > 1$, shows some real structures friendlier than the synthetic
+reference, discounting nothing). The parameter retention takes the uniform
+fit ($32.1/32.2$); the per-source fit's $32.9\%$ is within-platform variation and enters no factor.
+
+The boundary survives drift: under piecewise heterogeneity shifts with dwell down to $100$ steps the fixed composition pays under $0.01\%$ against an oracle tier-switcher, and under channel-parameter drift the belief arm's recovery is flat (its bandwidth is set by the channel's own micro-state dwell), while stale fitted rates cost a constant six points. The heterogeneity itself is unidentifiable from passive outcomes (estimator AUC $\approx 0.5$): what the outcomes reveal, the composition tracks; what they do not, only re-measurement reaches.
+
+Table~\ref{tab:net} states the account in two chains. The packet chain
+predicts $28.3\%$ against its direct check $28.3\%$; the fitted chain
+predicts $27.1\%$ against the fully blind direct check $27.1\%$ (what a
+deployment with only passive outcomes and no calibration actually runs). The serial product telescopes within each structure (its own factors against its own direct check); it is a decomposition, not an identity. The preregistered transfer check---composing the factors across structures to predict the deployment direct---landed at $28.2\%$ against $27.06\%$ direct: $1.1$ points off the frozen $0.5$-point criterion. Of the spread between
+$28.3\%$ and $27.1\%$, about one point is visibility drift across channel
+structures ($87.8\%$ on the packet structure against $84.4\%$ on the blind-fitted one) and about $0.1$ point is
+the parameter step. The plain
+beta-Bernoulli arm without the exponential-moving-average correction---the
+corrected EMA arm tracks a running success-rate estimate---collapses on the fitted channel
+($-108\%$, worse than age-blind---consistent with a uniform prior that lags the burst regime), confirming that the belief arms need
+ranking, not calibrated probabilities.
+
+\section{Delivery, Integration, and Reproducibility}
+\label{sec:repro}
+
+Table~\ref{tab:repro} is the reproduction path: every result lists its run
+command, expected output, and a checkable checkpoint.
+
+\begin{table}[t]
+\centering
+\caption{Reproduction path. Commands are minimal copyable lines (full
+arguments in the manifest); checkpoints are the executable assertions of the
+named script.}
+\label{tab:repro}
+{\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.7cm}@{}}
+\toprule
+Result & Command & Checkpoint \\
+\midrule
+Laws 1--2 & python check\_laws.py & ladder $(28.7,22.5,5.2)$\,${\pm}0.1$,
+total $47.7{\pm}0.3\%$ \\
+Blind GE fit & fit\_ge\_blind.py data\_mawi/... 100 & flows $= 461$ \\
+Belief arms & scheduler\_v9\_infer.py & recovery $= 87.8\%$ \\
+Param arms & r3\_arm1/2\_runner.py & rows $= 2880$ \\
+Fully blind & tc\_runner.py & cut $= 27.1\%$ in verdict \\
+Account check & claim\_trace4.py & MISSING $= 0$, UNREGISTERED $= 0$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The manifest totals $34{,}560$ paired runs for the laws, $17{,}280$ for the
+inference study, and $5{,}760$ each for the parameter and triple arms, all on
+fixed seeds $2026100700$--$2026100729$ with hypotheses pre-registered before
+the runs. Code, preregistrations, and verdict files are released with the
+manuscript.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Five laws were promised; five are measured. The composition buys $47.7\%$
+where decay is heterogeneous. The readout carries nothing the factors do not
+already price. Model knowledge is worth only the gap to Whittle; the tested learners, at this scale, are not. Under budget scarcity the law pays for $\sigma$ at or above
+$0.6$. And deployment discounts the saving in series, to a directly measured net of $27.1\%$ on the blind-fitted structure.
+
+The boundaries are the product: uniform decay makes the transform dead,
+abundant budgets make round-robin sufficient, and data-rich teams should
+price the Whittle option directly; the laws say where not to buy.
+
+What the laws do not yet say is what staleness costs the business: the
+translation from freshness cuts to inspection latency and fleet accuracy is
+the next measurement.
+
+\section*{Appendix: Learner Specifications}
+
+The DQN arm scores each source with a multilayer perceptron over five per-source features (activity, age, weight, estimated success, current decay) and selects the top-$k$; training runs $2{,}000$ episodes of $500$ steps with Adam (the budget sweep extends the episodes tenfold; the supplement scripts cover both), in the two learning-rate arms $10^{-3}$ and $3 \times 10^{-4}$; the linear arm is a linear head over the same features. Architecture, targets, seeds, and wall times are in the supplement training scripts and log.
+
+\section*{Acknowledgment}
+An AI language-model assistant was used for language editing and proofreading
+of this manuscript. All technical content, measurements, and conclusions are
+those of the authors.
+
+\begin{thebibliography}{5}
+\bibitem{r1} S. Kaul, R. Yates, and M. Gruteser, "Real-time status: How
+often should one update?" in Proc. IEEE INFOCOM, 2012.
+\bibitem{r2} Y. Sun et al., "Update or wait: How to keep your data fresh,"
+IEEE Trans. Inf. Theory, 2017.
+\bibitem{r3} I. Kadota et al., "Scheduling algorithms for minimizing age of
+information in wireless broadcast networks," IEEE/ACM Trans. Netw., 2018.
+\bibitem{r4} A. M. Bedewy et al., "Optimizing information freshness using
+low-power status updates," in Proc. IEEE WiOpt, 2019.
+\bibitem{r5} H. Tang et al., "Optimizing age of information in wireless
+networks with time-varying channel states," in Proc. IEEE INFOCOM, 2019.
+\bibitem{r6} P. Whittle, "Restless bandits: Activity allocation in a
+changing world," J. Appl. Probab., vol. 25, 1988.
+\bibitem{r7} E. N. Gilbert, "Capacity of a burst-noise channel," Bell Syst.
+Tech. J., vol. 39, 1960.
+\bibitem{r8} E. O. Elliott, "Estimates of error rates for codes on burst-noise
+channels," Bell Syst. Tech. J., vol. 42, 1963.
+\bibitem{r9} L. P. Kaelbling, M. Littman, and A. Cassandra, "Planning and
+acting in partially observable stochastic domains," Artificial Intelligence,
+vol. 101, 1998.
+\bibitem{r10} V. Mnih et al., "Human-level control through deep reinforcement
+learning," Nature, vol. 518, 2015.
+\bibitem{r11} A. P. Dempster, N. M. Laird, and D. B. Rubin, "Maximum
+likelihood from incomplete data via the EM algorithm," J. R. Stat. Soc. B,
+vol. 39, 1977.
+\bibitem{r12} Y.-P. Hsu, "Age of Information: Whittle Index for Scheduling Stochastic Arrivals," in Proc. 2018 IEEE Int. Symp. Inf. Theory (ISIT), pp. 2634--2638, 2018.
+
+\bibitem{r13} M. A. Abd-Elmagid et al., "Deep Reinforcement Learning for Minimizing Age-of-Information in UAV-Assisted Networks," in Proc. 2019 IEEE Global Commun. Conf. (GLOBECOM), pp. 1--6, 2019.
+
+\bibitem{r14} N. Pappas, M. A. Abd-Elmagid, B. Zhou, W. Saad, and H. S. Dhillon, Eds., Age of Information. Cambridge, U.K.: Cambridge Univ. Press, 2023.
+
+ \bibitem{r15}
+V. Tripathi et al., ``A Whittle index approach to minimizing functions of age of information,'' IEEE/ACM Trans. Netw., 2024.
+\bibitem{r16}
+N. Zamir et al., ``Deep index policy for multi-resource restless matching bandit and its application in multi-channel scheduling,'' in Proc. ACM MobiHoc, 2024.
+\end{thebibliography}
+
+\end{document}

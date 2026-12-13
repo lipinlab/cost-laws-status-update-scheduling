@@ -1,0 +1,25 @@
+== C4b verdict (channel drift, p side) ==
+G1 borrowed v3_drl.pairing_gates: PASS
+    [gates] OK: jsonl reproduction + eval_loop accounting bitwise
+G2 bitwise loop gates: PASS (run_policy aoi_blind/fieldw_ca + run_policy_infer emd_ema/hmm)
+[R1a] cut% (per-cell staleness cut vs aoi_blind, 960 cells):
+      aoi_blind        cut=  0.0000  recovery=  0.0000
+      fieldw_ca        cut= 32.1848  recovery=100.0000
+      fieldw_emd       cut=-384.4139  recovery=-1194.3969
+      fieldw_emd_ema   cut= 28.2592  recovery= 87.8030
+      fieldw_hmm       cut= 30.2996  recovery= 94.1425
+      fieldw_hmm_mis   cut= 29.7663  recovery= 92.4856
+[R1a] OK: emd_ema=87.8030 -> 87.8, hmm=94.1425 -> 94.1 (displayed-precision match, deviations shown above)
+[R1b] replay 96 rows (24 cells x 4 arms), mismatches=0
+H-C4b lines:
+  跟踪边界在哪: ema-belief(l=.95) recovery drift L=100/500/2000/10000 = 69.3/68.6 vs 平稳参考 69.8; L* (掉超 5 点的驻留尺度) = 见 L* 表; 最坏格 drift_L500 recovery 68.6
+  EMA 带宽极限: lambda=0.9/0.95/0.99/0.999 (记忆 10/20/100/1000 attempts ~ 100/200/1000/10000 ticks/源) recovery 最坏格 = 71.5/68.6/57.1/60.9; 滞后与带宽关系见 bandwidth 表
+  冻结速率臂何时崩: A3 hmm-frozen recovery = 74.3/73.9 vs 平稳参考 80.7; 按开局 regime 分列见 A3 表 (过期拟合的方向性不对称); cens90 (90% 收敛被下一次切换截断) 见滞后表
+L* table:
+  A1 oracle-p      stat_ref=100.00  L*=100
+  A2 ema l=.95     stat_ref=69.81  L*=100
+  A2 ema l=.90     stat_ref=73.86  L*=100
+  A2 ema l=.99     stat_ref=55.74  L*=100
+  A2 ema l=.999    stat_ref=61.93  L*=100
+  A3 hmm-frozen    stat_ref=80.71  L*=None
+  A4 age-blind     stat_ref=0.00  L*=100

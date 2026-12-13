@@ -1,0 +1,25 @@
+== C4b verdict (channel drift, p side) ==
+G1 borrowed v3_drl.pairing_gates: PASS
+    [gates] OK: jsonl reproduction + eval_loop accounting bitwise
+G2 bitwise loop gates: PASS (run_policy aoi_blind/fieldw_ca + run_policy_infer emd_ema/hmm)
+[R1a] cut% (per-cell staleness cut vs aoi_blind, 960 cells):
+      aoi_blind        cut=  0.0000  recovery=  0.0000
+      fieldw_ca        cut= 32.1848  recovery=100.0000
+      fieldw_emd       cut=-384.4139  recovery=-1194.3969
+      fieldw_emd_ema   cut= 28.2592  recovery= 87.8030
+      fieldw_hmm       cut= 30.2996  recovery= 94.1425
+      fieldw_hmm_mis   cut= 29.7663  recovery= 92.4856
+[R1a] OK: emd_ema=87.8030 -> 87.8, hmm=94.1425 -> 94.1 (displayed-precision match, deviations shown above)
+[R1b] replay 3840 rows (960 cells x 4 arms), mismatches=0
+H-C4b lines:
+  跟踪边界在哪: ema-belief(l=.95) recovery drift L=100/500/2000/10000 = 60.6/60.4/60.5/60.6 vs 平稳段混合极限 63.0 (均值比 ref 67.6 因口径比值非线性不可达, 见 md 注); 漂移代价 max 2.6 点 < 5 点 → L* <= 100: 跟踪边界在扫描驻留范围之外 (recovery 对 L 平坦), 随 L 恶化的只有检测滞后/截断率 (L=100 时 cens90 ~99%, 见滞后表)
+  EMA 带宽极限: lambda=0.9/0.95/0.99/0.999 (记忆 10/20/100/1000 attempts ~ 100/200/1000/10000 ticks/源) recovery 最坏格 = 62.1/60.4/55.1/37.1; 带宽上限卡在 GE 微观态驻留 (好/坏 run 10/5 (A)、22/1.4 (B) tick) 而非 regime 驻留: lambda=.999 过平滑抹掉状态信号 (stat B recovery 20.4); 甜点区 lambda in {0.9, 0.95}
+  冻结速率臂何时崩: A3 hmm-frozen recovery = 61.5/61.4/61.6/61.6 vs 平稳段混合极限 67.5 → 漂移代价 6.0/6.1/5.9/5.9 点: 所有 L 全部 >5 点且对 L 不敏感——不是随驻留崩, 是过期拟合恒定付 ~6 点 (错 regime 半程常驻); 按开局 regime 分列见 A3 表 (两侧差约 1 点, 方向不对称弱); A3 的滞后数=旧模型输出过阈值非跟踪语义, 以其截断率为准
+L* table (primary=mix-limit ref; secondary=mean-of-ratios ref):
+  A1 oracle-p      mix_ref=100.00  L*_mix=100  mean_ref=100.00  L*_mean=100
+  A2 ema l=.95     mix_ref=63.04  L*_mix=100  mean_ref=67.61  L*_mean=None
+  A2 ema l=.90     mix_ref=64.59  L*_mix=100  mean_ref=69.05  L*_mean=None
+  A2 ema l=.99     mix_ref=57.17  L*_mix=100  mean_ref=60.33  L*_mean=None
+  A2 ema l=.999    mix_ref=37.28  L*_mix=100  mean_ref=32.91  L*_mean=100
+  A3 hmm-frozen    mix_ref=67.51  L*_mix=None  mean_ref=71.76  L*_mean=None
+  A4 age-blind     mix_ref=0.00  L*_mix=100  mean_ref=0.00  L*_mean=100

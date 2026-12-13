@@ -1,0 +1,31 @@
+=== S1: capture vs mis-hit by tau (semantic_ar, A=5000, rho=0.5, mu=0.5, s=0) ===
+  tau=0.8: capture=0.763[0.759,0.767]  mishit_rate=0.287[0.271,0.304]  approx_hit_share=0.287
+  tau=0.9: capture=0.814[0.810,0.818]  mishit_rate=0.133[0.123,0.142]  approx_hit_share=0.133
+  tau=0.95: capture=0.829[0.824,0.833]  mishit_rate=0.064[0.057,0.070]  approx_hit_share=0.064
+  tau=1.0: capture=0.837[0.833,0.841]  mishit_rate=0.000[0.000,0.000]  approx_hit_share=0.000
+=== S2: cost sign AR vs HD (identity rho*=1?) mu=0.5 s=0 ===
+  tau=0.8 A=500:  rho=0.25: dC=-1303.0[-1328.5,-1278.1]  rho=0.5: dC=-611.1[-629.4,-593.0]
+  tau=0.8 A=5000:  rho=0.25: dC=-1630.5[-1675.4,-1585.3]  rho=0.5: dC=-184.3[-249.6,-117.5]
+  tau=0.9 A=500:  rho=0.25: dC=-1879.9[-1934.8,-1828.6]  rho=0.5: dC=-973.5[-1008.8,-938.3]
+  tau=0.9 A=5000:  rho=0.25: dC=-2277.1[-2337.3,-2217.0]  rho=0.5: dC=-212.9[-307.5,-117.1]
+  tau=0.95 A=500:  rho=0.25: dC=-2081.4[-2144.6,-2019.4]  rho=0.5: dC=-1089.9[-1129.4,-1050.8]
+  tau=0.95 A=5000:  rho=0.25: dC=-2412.3[-2481.1,-2341.3]  rho=0.5: dC=-113.9[-218.9,-5.0]
+  tau=1.0 A=500:  rho=0.25: dC=-2189.4[-2255.3,-2124.5]  rho=0.5: dC=-1142.2[-1184.0,-1099.9]
+  tau=1.0 A=5000:  rho=0.25: dC=-2395.6[-2480.7,-2306.9]  rho=0.5: dC=+59.5[-67.4,+186.8]
+=== S2b: rho* estimate (linear in rho; dC=rho*0 breaks at rho*) ===
+  tau=0.8 A=500: rho* ~ 0.721 (identity: 1.0)
+  tau=0.8 A=5000: rho* ~ 0.532 (identity: 1.0)
+  tau=0.9 A=500: rho* ~ 0.769 (identity: 1.0)
+  tau=0.9 A=5000: rho* ~ 0.526 (identity: 1.0)
+  tau=0.95 A=500: rho* ~ 0.775 (identity: 1.0)
+  tau=0.95 A=5000: rho* ~ 0.512 (identity: 1.0)
+  tau=1.0 A=500: rho* ~ 0.773 (identity: 1.0)
+  tau=1.0 A=5000: rho* ~ 0.494 (identity: 1.0)
+=== S3: binding boundary A=500 vs 5000 (semantic_ar tau=0.9 rho=0.5) ===
+  A=500: capture=0.358  true_deletes=5498  mean_slots=468
+  A=5000: capture=0.814  true_deletes=0  mean_slots=1049
+=== S4: storage cost s=0.01 effect (core cell) ===
+  s=0.0: dC(AR-HD)=-212.9[-307.0,-117.6]  mean_slots=1049
+  s=0.01: dC(AR-HD)=+109.1[+25.1,+189.6]  mean_slots=1060
+=== identity break by staleness (rho=1 control, tau=1, stale on) ===
+  dC(rho=1)=+5919.4[+5789.4,+6048.8]  (identity=0 if no staleness)  stale_AR=17214

@@ -1,0 +1,20 @@
+C3 verdict (PREREG_C_20261212.md C3) -- scheduler_c3_factorial.py
+generated: 2026-12-12 08:24:25
+
+G gate: PASS -- 120 bitwise util_mean checks (2 cells x 30 seeds x 2 arms: empty, CWT) vs results_v3 jsonl.
+
+Consistency gate -- registered order C->W->T at reference cell N=50 sigma=0.9 beta=0.1 t1 (manuscript caliber: ratio of 30-seed mean staleness levels; tolerance 0.1pt = Table V 5.2 +/- 0.1):
+  levels: empty=0.030141 C=0.021482 CW=0.016644 CWT=0.015770 (registered 0.03014/0.02148/0.01664/0.01577)
+  rung1: computed 28.73% vs registered 28.7% -> match (dev +0.03pt)
+  rung2: computed 22.52% vs registered 22.5% -> match (dev +0.02pt)
+  rung3: computed 5.25% vs registered 5.2% -> match (dev +0.05pt)
+  caveat: per-seed mean-of-ratios aggregation gives 28.82/17.05/5.79 (aggregation-sensitive on late rungs; registered caliber = ratio-of-means, which is what is compared here).
+
+H-C3 verdict line: pooled Shapley order = W > C > T (v=util, mean over 32 cells, 30 paired seeds) vs registered order channel > weight > transform (C > W > T) -> NOT CONSISTENT
+  per-cell strict C > W > T: 8/32 cells
+  pooled phi_C (util) = 0.003975 +/- 0.000041 (staleness scale: -0.003975 +/- 0.000041)
+  pooled phi_W (util) = 0.004877 +/- 0.000150 (staleness scale: -0.004877 +/- 0.000150)
+  pooled phi_T (util) = 0.000451 +/- 0.000160 (staleness scale: -0.000451 +/- 0.000160)
+
+口径: v=util primary; staleness=1-util consistent table in shapley_table.md (phi^stal = -phi^util exactly). Ladder rungs on staleness (manuscript caliber).
+Files: factorial.jsonl (2880 rows), shapley_table.md, six_orders.txt, verdict_c3.txt, gate_g.json, run_c3.log

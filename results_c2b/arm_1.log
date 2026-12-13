@@ -1,0 +1,18 @@
+[gates] pairing gates (v3_drl.pairing_gates on results_v3)
+[gates] OK: jsonl reproduction + eval_loop accounting bitwise
+[selfcheck] pl_logp numpy/torch consistent
+ckpt steps=200000 val_util=0.904097 wall=138s
+progress ep=2000 steps=1000000 mean_r_last100=0.987146 wall=496s lp_absmax=215.45 nf_loss=0 nf_grad=0
+ckpt steps=1000000 val_util=0.988170 wall=547s
+progress ep=4000 steps=2000000 mean_r_last100=0.987478 wall=1012s lp_absmax=215.45 nf_loss=0 nf_grad=0
+progress ep=6000 steps=3000000 mean_r_last100=0.988323 wall=1462s lp_absmax=215.45 nf_loss=0 nf_grad=0
+progress ep=8000 steps=4000000 mean_r_last100=0.989209 wall=1930s lp_absmax=255.07 nf_loss=0 nf_grad=0
+progress ep=10000 steps=5000000 mean_r_last100=0.989773 wall=2420s lp_absmax=255.07 nf_loss=0 nf_grad=0
+ckpt steps=5000000 val_util=0.990216 wall=2471s
+progress ep=12000 steps=6000000 mean_r_last100=0.989517 wall=2969s lp_absmax=310.34 nf_loss=0 nf_grad=0
+progress ep=14000 steps=7000000 mean_r_last100=0.990399 wall=3440s lp_absmax=310.34 nf_loss=0 nf_grad=0
+progress ep=16000 steps=8000000 mean_r_last100=0.989743 wall=3932s lp_absmax=310.34 nf_loss=0 nf_grad=0
+progress ep=18000 steps=9000000 mean_r_last100=0.990104 wall=4415s lp_absmax=310.58 nf_loss=0 nf_grad=0
+progress ep=20000 steps=10000000 mean_r_last100=0.989898 wall=4889s lp_absmax=376.43 nf_loss=0 nf_grad=0
+ckpt steps=10000000 val_util=0.990318 wall=4939s
+ARM DONE ppo64_lr3e4 wall=4939s

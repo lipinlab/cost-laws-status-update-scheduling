@@ -1,0 +1,5 @@
+lambda-grid trend, decomposition cell, 10 seeds (elapsed 346s):
+  lam=300: util=0.980613
+  lam=400: util=0.981631  step vs prev: +1.02e-03
+  lam=600: util=0.982994  step vs prev: +1.36e-03
+  fieldw reference util = 0.984230 (30-seed mean)

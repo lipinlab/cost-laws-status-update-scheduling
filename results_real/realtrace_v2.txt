@@ -1,0 +1,14 @@
+===== ladder (N=50, sigma=0.9, beta=0.1, t1; staleness 30-seed means) =====
+ synthetic: aoi_blind=3.01% aoi_ca=2.15% waoi_ca=1.66% fieldw_ca=1.58% fieldw_blind=2.13% random=4.56%
+     fitge: aoi_blind=3.75% aoi_ca=2.55% waoi_ca=1.91% fieldw_ca=1.80% fieldw_blind=2.61% random=5.44%
+            composed cut vs aoi_blind = 52.1%  steps(abs pts of aoi_blind): ch=32.0 w=17.1 d=3.0
+ empirical: aoi_blind=3.86% aoi_ca=3.09% waoi_ca=2.24% fieldw_ca=2.11% fieldw_blind=2.68% random=6.06%
+            composed cut vs aoi_blind = 45.4%  steps(abs pts of aoi_blind): ch=20.0 w=21.9 d=3.5
+   fitdist: aoi_blind=3.73% aoi_ca=2.55% waoi_ca=1.90% fieldw_ca=1.78% fieldw_blind=2.60% random=5.42%
+            composed cut vs aoi_blind = 52.2%  steps(abs pts of aoi_blind): ch=31.7 w=17.4 d=3.1
+
+===== H_R1: gain(sigma) = fieldw_ca - waoi_ca (paired, pooled N,beta,tier) =====
+ synthetic: s=0.0: -2.76e-05±1.8e-06 (13/240 pos) s=0.3: +3.31e-05±1.1e-05 (162/240 pos) s=0.6: +2.66e-04±2.4e-05 (210/240 pos) s=0.9: +7.21e-04±4.6e-05 (227/240 pos)
+     fitge: s=0.0: -2.13e-05±1.6e-06 (17/240 pos) s=0.3: +5.70e-05±9.2e-06 (178/240 pos) s=0.6: +3.40e-04±2.2e-05 (222/240 pos) s=0.9: +8.87e-04±4.2e-05 (232/240 pos)
+ empirical: s=0.0: -6.55e-05±3.8e-06 (7/240 pos) s=0.3: +2.96e-05±1.3e-05 (152/240 pos) s=0.6: +3.88e-04±2.9e-05 (217/240 pos) s=0.9: +1.05e-03±5.6e-05 (230/240 pos)
+   fitdist: s=0.0: -2.21e-05±1.5e-06 (23/240 pos) s=0.3: +5.66e-05±9.5e-06 (175/240 pos) s=0.6: +3.40e-04±2.2e-05 (222/240 pos) s=0.9: +8.87e-04±4.2e-05 (233/240 pos)

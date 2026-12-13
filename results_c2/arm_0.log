@@ -1,0 +1,8 @@
+BC done mse=0.150586
+BC val=0.975450 composed val=0.990417
+BC val_util=0.975450 (warm-start baseline)
+ckpt steps=200000 val_util=0.985603
+ckpt steps=1000000 val_util=0.935271
+ckpt steps=5000000 val_util=0.747413
+ckpt steps=10000000 val_util=0.909118
+ARM DONE c2a_64_lr3e5 wall=2928s

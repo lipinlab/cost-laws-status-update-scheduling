@@ -1,0 +1,11 @@
+convergence series archive (decomposition cell, 10 seeds, amax=300, elapsed 1781s)
+  uniform lam=300: util=0.980613
+  uniform lam=400: util=0.981631  step vs prev: +1.02e-03
+  uniform lam=600: util=0.982994  step vs prev: +1.36e-03
+  uniform lam=900: util=0.983871  step vs prev: +8.77e-04
+  uniform lam=1200: util=0.984445  step vs prev: +5.75e-04
+  uniform lam=1600: util=0.984953  step vs prev: +5.08e-04
+  p3 lam=300: util=0.985443
+  p3 lam=600: util=0.985765  step vs prev: +3.22e-04
+  p3 lam=1200: util=0.985847  step vs prev: +8.12e-05
+  fieldw reference util = 0.984230 (30-seed mean)
