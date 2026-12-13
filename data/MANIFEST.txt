@@ -1,3 +1,6 @@
+PROVENANCE: vectors trained locally (word2vec, 50d) on WikiText-103 (Salesforce; corpus CC BY-SA 3.0, not redistributed here). The vectors are trained model output; the BSD-3-Clause license of this repository covers our selection and processing. Upstream terms apply to the corpus.
+MAWI derived statistics in data_mawi/ come from the public MAWI WIDE backbone trace (2010-01-01 14:00 sample); the packet dump is not redistributed. Upstream terms apply to the trace.
+
 wt103_w2v50d_top10k.txt 4823578 f91800bfc6ed8a5f9d460c4bb335cffd0053586ae6157560c80e0e5ffa551917
 QC analogy=PASS pairs=FAIL
 QC2-ADJUDICATION 2026-11-22 (pre-run, transparent): original minimal-pair QC was

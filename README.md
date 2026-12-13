@@ -18,7 +18,7 @@ rows.
   `analyze_mawi_loss_v3.py`), figure generation (`make_figs_b.py`), and the
   fast checkers (`check_laws.py`, `claim_trace4.py`)
 - **data** — `data/` input snapshot manifest (word-vector file hash and QC record);
-  `data_mawi/` blind Gilbert-Elliott fit output and packet-level loss statistics
+  `data_mawi/` blind Gilbert-Elliott fit output and packet-level loss statistics (derived from the public MAWI trace; raw dump not shipped, upstream terms apply), and
 - **prereg** — `PREREG_*.md` pre-registration records: hypotheses, designs, grids,
   seeds, and frozen criteria, kept as registered before the runs
 - **verdicts** — `results_*/` per-suite raw run outputs (`.jsonl`) together with
