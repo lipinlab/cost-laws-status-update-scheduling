@@ -1,0 +1,66 @@
+stoch_decay v2 analysis 2026-12-12 (PREREG + correction; artifact batch archived)
+sanity: all 1440 staleness_mean in [0,1] PASS
+
+==== F1 (alt arm=fieldw_fit) ====
+N=50 level=0.00 | C1 cut_rom true  47.68 [ 43.97,  51.11] | cut_mor  45.12 [ 42.41,  47.94]
+           C2 alt-arm cut  47.68 [ 43.97,  51.11] | gap(true-alt)   0.00 [  0.00,   0.00] pts
+           C3 recon x1e3: true  0.0000 | alt  0.0000   C4 starve x1e3 blind 0.000
+N=50 level=0.25 | C1 cut_rom true  47.68 [ 43.99,  51.12] | cut_mor  45.12 [ 42.43,  48.01]
+           C2 alt-arm cut  46.20 [ 42.30,  49.78] | gap(true-alt)   1.48 [  0.94,   2.09] pts
+           C3 recon x1e3: true  7.7215 | alt  7.6490   C4 starve x1e3 blind 0.000
+N=50 level=0.50 | C1 cut_rom true  47.68 [ 43.93,  51.10] | cut_mor  45.12 [ 42.44,  47.97]
+           C2 alt-arm cut  41.38 [ 36.75,  45.49] | gap(true-alt)   6.30 [  5.09,   7.74] pts
+           C3 recon x1e3: true 17.7977 | alt 17.2114   C4 starve x1e3 blind 0.000
+N=50 level=1.00 | C1 cut_rom true  47.68 [ 43.98,  51.07] | cut_mor  45.12 [ 42.43,  47.94]
+           C2 alt-arm cut  17.53 [  9.52,  24.54] | gap(true-alt)  30.15 [ 25.73,  35.30] pts
+           C3 recon x1e3: true 58.2192 | alt 54.1499   C4 starve x1e3 blind 0.000
+N=200 level=0.00 | C1 cut_rom true  57.03 [ 54.17,  59.53] | cut_mor  55.02 [ 52.59,  57.37]
+           C2 alt-arm cut  57.03 [ 54.17,  59.53] | gap(true-alt)   0.00 [  0.00,   0.00] pts
+           C3 recon x1e3: true  0.0000 | alt  0.0000   C4 starve x1e3 blind 0.000
+N=200 level=0.25 | C1 cut_rom true  57.03 [ 54.16,  59.61] | cut_mor  55.02 [ 52.66,  57.43]
+           C2 alt-arm cut  55.83 [ 52.82,  58.54] | gap(true-alt)   1.20 [  1.00,   1.44] pts
+           C3 recon x1e3: true  8.6868 | alt  8.6411   C4 starve x1e3 blind 0.000
+N=200 level=0.50 | C1 cut_rom true  57.03 [ 54.21,  59.58] | cut_mor  55.02 [ 52.64,  57.39]
+           C2 alt-arm cut  52.20 [ 48.71,  55.25] | gap(true-alt)   4.83 [  4.18,   5.63] pts
+           C3 recon x1e3: true 20.1490 | alt 19.6266   C4 starve x1e3 blind 0.000
+N=200 level=1.00 | C1 cut_rom true  57.03 [ 54.15,  59.52] | cut_mor  55.02 [ 52.60,  57.38]
+           C2 alt-arm cut  33.99 [ 27.97,  39.17] | gap(true-alt)  23.04 [ 20.21,  26.40] pts
+           C3 recon x1e3: true 65.4275 | alt 61.6263   C4 starve x1e3 blind 0.000
+==== F2 (alt arm=fieldw_nominal) ====
+N=50 level=0.00 | C1 cut_rom true  47.68 [ 43.89,  51.16] | cut_mor  45.12 [ 42.40,  48.04]
+           C2 alt-arm cut  47.68 [ 43.89,  51.16] | gap(true-alt)   0.00 [  0.00,   0.00] pts
+           C3 recon x1e3: true  0.0000 | alt  0.0000   C4 starve x1e3 blind 0.000
+N=50 level=0.10 | C1 cut_rom true  47.87 [ 44.23,  51.30] | cut_mor  45.32 [ 42.68,  48.15]
+           C2 alt-arm cut  47.68 [ 44.01,  51.13] | gap(true-alt)   0.19 [  0.13,   0.26] pts
+           C3 recon x1e3: true  0.7494 | alt  0.7520   C4 starve x1e3 blind 0.000
+N=50 level=0.30 | C1 cut_rom true  48.72 [ 45.14,  52.10] | cut_mor  46.23 [ 43.63,  48.97]
+           C2 alt-arm cut  47.68 [ 43.99,  51.19] | gap(true-alt)   1.04 [  0.83,   1.28] pts
+           C3 recon x1e3: true  2.2664 | alt  2.2924   C4 starve x1e3 blind 0.000
+N=50 level=1.00 | C1 cut_rom true  54.89 [ 52.02,  57.59] | cut_mor  52.82 [ 50.69,  55.08]
+           C2 alt-arm cut  47.59 [ 43.92,  51.09] | gap(true-alt)   7.29 [  6.43,   8.19] pts
+           C3 recon x1e3: true  8.3359 | alt  8.9314   C4 starve x1e3 blind 0.000
+N=200 level=0.00 | C1 cut_rom true  57.03 [ 54.18,  59.53] | cut_mor  55.02 [ 52.64,  57.36]
+           C2 alt-arm cut  57.03 [ 54.18,  59.53] | gap(true-alt)   0.00 [  0.00,   0.00] pts
+           C3 recon x1e3: true  0.0000 | alt  0.0000   C4 starve x1e3 blind 0.000
+N=200 level=0.10 | C1 cut_rom true  57.18 [ 54.32,  59.68] | cut_mor  55.19 [ 52.79,  57.50]
+           C2 alt-arm cut  57.02 [ 54.13,  59.55] | gap(true-alt)   0.16 [  0.11,   0.21] pts
+           C3 recon x1e3: true  0.7848 | alt  0.7863   C4 starve x1e3 blind 0.000
+N=200 level=0.30 | C1 cut_rom true  57.70 [ 54.95,  60.10] | cut_mor  55.78 [ 53.52,  58.00]
+           C2 alt-arm cut  57.01 [ 54.14,  59.48] | gap(true-alt)   0.69 [  0.57,   0.84] pts
+           C3 recon x1e3: true  2.3768 | alt  2.3967   C4 starve x1e3 blind 0.000
+N=200 level=1.00 | C1 cut_rom true  62.13 [ 60.02,  64.04] | cut_mor  60.63 [ 58.89,  62.40]
+           C2 alt-arm cut  56.92 [ 54.13,  59.42] | gap(true-alt)   5.21 [  4.60,   5.91] pts
+           C3 recon x1e3: true  8.7565 | alt  9.3691   C4 starve x1e3 blind 0.000
+
+--- 口径注记 2026-12-12: C3 recon = |a - d_belief^age|（决策时刻均值）; F1 族 d_belief=拟合值 => 该列=拟合错设可见度（恒等式在 F1 恒精确成立）; F2 族 d_belief=名义真值 => 该列=恒等式断裂误差。两族同名不同义, 引用时必须带族名。
+
+paper_rounding (2026-12-12 Batch F display values; raw = measured):
+paper_rounding: F2 s=0.1 recon_x1e3 0.75 (raw 0.7494)
+paper_rounding: F2 s=0.3 recon_x1e3 2.27 (raw 2.2664)
+paper_rounding: F2 s=1.0 recon_x1e3 8.34 (raw 8.3359)
+paper_rounding: F2 s=1.0 cut_rom_N50 54.9 (raw 54.89)
+paper_rounding: F2 s=1.0 gap_pts 7.3 (raw 7.29)
+paper_rounding: F1 e=0.25 gap_pts 1.5 ci [0.9, 2.1] (raw 1.48 [0.94, 2.09])
+paper_rounding: F1 e=0.5 gap_pts 6.3 ci [5.1, 7.7] (raw 6.30 [5.09, 7.74])
+paper_rounding: F1 e=1.0 gap_pts 30.2 ci [25.7, 35.3] (raw 30.15 [25.73, 35.30])
+paper_rounding: F1 e=1.0 cut_rom_N50 17.5 ci [9.5, 24.5] (raw 17.53 [9.52, 24.54])

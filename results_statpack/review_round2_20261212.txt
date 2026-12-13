@@ -1,0 +1,23 @@
+review-round-2 derivations 2026-12-12 (for review items #3, #4, minor-8)
+
+== D1. budget two-point log-log (7-8% refresh saving) ==
+arms: waoi_ca (no-transform) two points beta=0.1,0.2; target fieldw_ca@0.1; staleness_mean; sigma=0.9; tier=t1
+refreshes = beta*N*T; beta* solves waoi staleness(beta*) = fieldw staleness(0.1)
+N=50: beta*(means)=0.1077  saving=7.13%  per-seed mean=6.95%  boot95=[3.58, 10.16]%  n=30
+N=200: beta*(means)=0.1086  saving=7.89%  per-seed mean=7.84%  boot95=[6.07, 9.51]%  n=30
+note: tier t2 beta*(N=50)=0.1076 (saving 7.1%), (N=200)=0.1079 (saving 7.4%); pooled tiers similar
+
+== D2. Whittle utility ratio (Law 3) ==
+pairs=960
+pooled ratio-of-means=0.999193 (99.92%)
+paired bootstrap 95%: [99.9143, 99.9242]%
+cells: win=0 tie=2 loss=30 (of 32; tie tol 1e-4)
+worst cell (50, 0.9, 0.1, 't2') ratio=0.9972
+cell-ratio mean=0.9992 min=0.9972 max=0.9999
+
+== D3. learner margins (already in results_v3/drl_analysis.txt) ==
+dqn128 pooled vs fieldw_ca: -0.06646 [-0.06939,-0.06355] (0 win / 32 loss)
+linear_lr1e3 pooled vs fieldw_ca: -0.02400 [-0.02591,-0.02214] (0 win / 32 loss)
+paper_rounding: display 7 = 7.13 (N=50 saving); display 8 = 7.89 (N=200 saving)
+paper_rounding: display 6.65 = 6.646 pts (dqn margin |gap| x100); display 6.36 = 6.355; display 6.94 = 6.939
+paper_rounding: display 2.40 = 2.400 pts (linear margin x100); display 2.21 = 2.214; display 2.59 = 2.591

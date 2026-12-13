@@ -167,3 +167,6 @@ True | exp/results_assoc/analysis.txt (R1) | beta_assoc=0 逐位复现 round 1
 - 10000 | results_statpack/bootstrap_cis_20261212.txt | bootstrap 重采样次数
 - 95 | results_statpack/bootstrap_cis_20261212.txt | 置信水平（源文含 CI95）
 - 2.6 | derived 47.7-45.1 | 两估计量差（修正旧句 0.2 残留）
+3.58, 10.16 | results_statpack/review_round2_20261212.txt | saving CI95 N=50 (补录 2026-12-13)
+6.07, 9.51 | results_statpack/review_round2_20261212.txt | saving CI95 N=200 (补录 2026-12-13)
+- 7.3 | results_stoch/analysis_20261212_v2.txt | F2 s=1.0 知识缺口 pts nominal vs true (7.29) (补录 2026-12-13)
