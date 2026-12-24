@@ -12,7 +12,7 @@
 
 % Submission build for TCCN -- expanded from the locked paper_B.tex (2026-11-26).
 % Skeleton (five-law structure, every value) frozen; claim-trace must stay MISSING=0.
-\title{Cost Laws of Cognitive Status-Update Scheduling: What the Composition Buys,
+\title{Measured Cost Laws of Status-Update Scheduling: What the Composition Buys,
 What Knowledge Costs, and Where the Saving Stops Paying}
 
 \author{LiPin%
@@ -22,21 +22,20 @@ What Knowledge Costs, and Where the Saving Stops Paying}
 \maketitle
 
 \begin{abstract}
-Status-update systems pay for staleness and schedule under budgets. We establish five cost laws for a composed scheduler, a minimal intelligent entity: it perceives channel success (visible or estimated), reasons by
-multiplying task weight, decay-aware deficit, and success, and decides top-$k$ refreshes. On Gilbert-Elliott bursty channels (30 paired seeds) the
-composition cuts staleness $47.7\%$ over age-blind at the reference
-point (ratio of means; paired-seed $45.1\%$) and its transform buys $7$--$8\%$ fewer refreshes (two-point estimate) at equal staleness, with no training and no new sensors; a registered-order conditional decomposition assigns the ladder: channel awareness ($-28.7\%$), task weighting ($-22.5\%$), decay transform ($-5.2\%$). Model
-knowledge is priced against Whittle ($99.92\%$ utility,
-$960$ paired runs, no transition statistics); trained scorers lose all $32$
-paired cells. The domain is mapped: the transform is slightly negative at $\sigma = 0$, has no detectable payment at $0.3$, and is robustly positive from $0.6$.
-Deployment discounts compose in series---channel structure ($32.2$--$52.2\%$
-cuts vs. synthetic reference), state visibility (belief inference recovers $65.5\%$--$87.8\%$ of the gain), and parameter
-availability (blind four-parameter fits hold the $32\%$ platform)---telescopes in-sample; preregistered cross-structure transfer misses its $0.5$-point criterion by $1.1$. The laws say what to buy, what it costs, and where not.
+Status-update scheduling pays for staleness, yet, to our knowledge, no preregistered
+measurement says where scheduler complexity buys, what it costs, and where
+the saving stops paying. This paper is a preregistered cost anatomy of a
+minimal scheduling index: with no training and no new sensors, the
+composition cuts staleness $47.7\%$ against an age-blind baseline (ratio of
+means; paired-seed $45.1\%$); a registered-order decomposition attributes most
+of the gain to channel awareness and task weighting, while the decay
+transform pays only from about $\sigma = 0.6$ and is
+not worth deploying in most regimes; after the measured discounts, a net cut of about $27.1\%$ is directly measured in the blind-fitted setting of the same measurement campaign, not a cross-structure deployment value. The preregistered cross-structure transfer criterion remains unmet, and every negative result is reported as measured. This is a measurement study, not a deployment validation.
 \end{abstract}
 
 \begin{IEEEkeywords}
 Age of information, status-update scheduling, Gilbert-Elliott channels,
-belief-state inference, intelligent entities.
+belief-state inference.
 \end{IEEEkeywords}
 
 \section{Introduction}
@@ -44,50 +43,49 @@ belief-state inference, intelligent entities.
 
 An IoT fleet refreshing thousands of sensor states per minute, a digital twin
 mirroring a production line, and an industrial inspection loop all pay the same
-operational cost: staleness. Every observation is a budgeted act: sensing
-competes with transmission and computation for scarce energy, bandwidth, and
-time---and the scheduler deciding \emph{whom to observe next} converts that
-budget into freshness. That conversion is the object of measurement here: a composition that adds no cost---age, outcome feedback, and a fitted decay rate, the telemetry a deployment already keeps---and this paper establishes its cost laws.
+operational cost: staleness---and every unit of scheduling complexity they
+spend must answer one question: what did it buy back, at what price, and when
+does it stop paying? Existing work often stops at the first link of that
+chain---propose an algorithm, beat a set of baselines, report an average
+improvement---and leaves the boundary of the gain for the reader to guess. We
+propose no new algorithm: we place a minimal scheduling index---built from
+telemetry a deployment already keeps: age, outcome feedback, and a fitted
+decay rate---inside a preregistered measurement framework, and answer three
+questions quantitatively: what the composition buys, what knowledge (channel
+and weights) costs, and where the saving stops paying. All data, negative
+results, and the unmet transfer criterion are reported as measured; the
+reproduction package fixes the random-seed segments and ships run commands
+and assertions.
 
 Age-of-information scheduling minimizes staleness under observation budgets,
 but the practical question splits into three incomplete answers. Age-based
 rules ignore the channel and pay for failed observations as if they were
 free~\cite{r1}--\cite{r5}. Whittle indices price model knowledge for AoI scheduling~\cite{r12}, learned schedulers trade structure for data~\cite{r13}, and the design space is mapped in the field reference texts~\cite{r14}. Recent Whittle-index work minimizes general age-cost functions~\cite{r15}, and deep index policies enter multi-resource restless bandits~\cite{r16}. Index policies price the channel but demand
 transition statistics that a deployment does not have. Learned scorers demand
-training data and training time that a deployment cannot afford. None of the
-three states what the composition of channel awareness, task weighting, and
-decay knowledge is actually worth---in savings, in knowledge, and at its
-boundary.
+training data and training time that a deployment cannot afford. To our knowledge, none of the three lines of work states what the composition of channel awareness, task weighting, and decay knowledge is actually worth---in savings, in knowledge, and at its boundary. This paper measures that worth directly, pricing each component against the two reference families above---Whittle indexing as the model-knowledge benchmark and learned scorers as the data benchmark---under preregistered measurement.
 
-Cast in the terms of a cognitive entity, the composition is small but
-complete: it \emph{perceives} (channel success: visible in the controlled grid, estimated from outcome feedback in deployment), \emph{reasons} (a score combining task
-weight, decay-aware deficit, and estimated success), and \emph{decides} (a
-top-$k$ refresh); and Law~4 lets the designer price each cognitive component for the deployment. The question this poses for a cognitive scheduler---\emph{what to know,
-what to learn, and when to stop learning}---is answered here in the currency
+The composition is small but complete: it observes channel success
+(visible in the controlled grid, estimated from outcome feedback in
+deployment), scores with task weight, decay-aware deficit, and estimated
+success, and commits to a top-$k$ refresh; and Law~4 lets the designer price
+each component for the deployment. The question this poses---what to know,
+what to learn, and when to stop learning---is answered here in the currency
 of cost: learning is priced, not presumed, and the estimation tiers are
-measured with their price rather than assumed worth having.
+measured with their price rather than assumed worth having. The composition is itself a deployable scheduler, as measured: utility near the implemented Whittle reference at near-zero knowledge cost, with no training and no new sensors.
 
-Five measurable cost laws govern status-update scheduling
-under a composed score; this paper states each law's quantitative form before establishing
+Five cost laws govern status-update scheduling under a composed score: four are measured regularities with stated domains, and Law~2 is a constructive mechanism statement whose boundaries are measured---none is a theorem. This paper states each law's quantitative form before establishing
 it. \emph{Law 1 (savings):} the composition buys $47.7\%$ staleness reduction
 at the reference point and $7$--$8\%$ fewer refreshes at equal staleness,
 with a ladder of $-28.7\%$, $-22.5\%$, and $-5.2\%$ attributed to channel
 awareness, weighting, and the transform. \emph{Law 2 (mechanism):} the
-activity readout carries no selection-relevant information beyond age and
-current decay (within the reconstruction identity's class); the gains are decay knowledge and a utility transform.
-\emph{Law 3 (knowledge price):} knowing the channel model is worth only the gap to Whittle---$99.92\%$ utility without transition statistics---and learning
-pays only where structure is unknown and data is not. \emph{Law 4 (domain):}
+activity readout carries no selection-relevant information beyond age and current decay (a constructive identity within the reconstruction class, not an empirical discovery); the gains attributable to the readout-side terms are decay knowledge and a utility transform; the channel and weight factors buy their own rungs.
+\emph{Law 3 (knowledge price):} knowing the channel model is worth only the gap to Whittle---$99.92\%$ utility without transition statistics, against the implemented reference and trailing it in thirty of thirty-two cells---and learning did not pay within the tested families and scale; the structure-unknown, data-rich regime is untested. \emph{Law 4 (domain):}
 the transform is slightly negative at $\sigma = 0$ (a strictly negative marginal, small in absolute terms), has no statistically detectable payment at $0.3$ (its interval crosses zero), and robustly pays from $0.6$; budget abundance and uniform decay stop the payment.
-\emph{Law 5 (deployment discount):} structure, visibility, and parameters
-discount the saving in series to a directly measured net, each factor
-independently measured and the product checked.
+\emph{Law 5 (measured discount account):} structure, visibility, and parameters discount the saving in series to a directly measured net within the same measurement campaign---the cross-structure transfer criterion remains unmet---each factor independently measured and the product checked.
 
-The four cards are the savings law with its sequential decomposition (Law 1),
-the mechanism verdict resting on an identity that holds by construction (Law 2), the knowledge
-price against a Whittle reference and tested learners (Law 3), and the domain
-map an engineer can select from (Law 4). The release is the Law 5 deployment discount account, which ships with all code and fixed-seed manifests.
+Laws 1--4 are established in turn---the savings with their sequential decomposition, the mechanism verdict resting on an identity that holds by construction, the knowledge price against a Whittle reference and tested learners, and the domain map an engineer can select from---and the Law~5 measured discount account ships with all code and fixed-seed manifests.
 
-A deploying reader takes away two things: a scheduler that buys fewer refreshes at equal staleness with no training and no new sensors, and a card that prices each component against budget scarcity and decay heterogeneity---what to buy, and where the saving stops paying.
+A deploying reader takes away two things: a scheduler that buys fewer refreshes at equal staleness with no training and no new sensors, and an account that prices each component against budget scarcity and decay heterogeneity---what to buy, and where the saving stops paying.
 
 Section~\ref{sec:model} states the model and maps each score factor to the
 law it buys; Sections~\ref{sec:law1}--\ref{sec:law5} establish the laws in order;
@@ -113,7 +111,7 @@ s_i = w_i \left(1 - d_i^{\,\mathrm{age}_i}\right) p_i
 multiplies three factors: the task weight $w_i$ (what the source is worth to
 the task), the decay-aware deficit $1 - d_i^{\mathrm{age}_i}$ (how much value
 the source has already lost, with $d_i = 2^{-1/H_i}$), and the channel success
-probability $p_i$ (whether an observation will land). The scheduler selects
+probability $p_i$ (whether an observation will land; $p_i$ is visible in the controlled grid, $\hat p_i$ its outcome-based estimate in deployment). The scheduler selects
 the top-$k$ sources by score each tick.
 
 \begin{table}[t]
@@ -137,8 +135,7 @@ knowledge term, and the transform is the subject of Law 2's mechanism
 verdict.
 
 All results are $30$ paired seeds on the same worlds, channels, and success
-draws across six schedulers---age-blind, channel-aware, weighted, full
-composed, no-channel composed, and random---with util, staleness, and
+draws across six schedulers---age-blind (selection from age alone; the nothing-but-age tier of Table~\ref{tab:price}), channel-aware, weighted, full composed, no-channel composed, and random (uniform)---with util, staleness, and
 calibration reported and all hypotheses pre-registered (details in
 Section~\ref{sec:repro}).
 
@@ -149,7 +146,7 @@ network design live in the selection criteria of Laws~4 and~5.
 \section{Law 1: How Much Does It Buy, and Who Buys Each Rung?}
 \label{sec:law1}
 
-At the reference point the composed scheduler cuts staleness $47.7\%$ over age-blind scheduling at the same budget (ratio of means, the headline for direct readability; bootstrap $95\%$ CI $[44.0,51.1]$; the paired-seed mean of ratios is $45.1\%$, CI $[42.4,47.9]$---the preregistration fixes paired reporting and neither estimator was predesignated primary---and Table~\ref{tab:ladder} computes the rungs), and its transform buys the same freshness for $7$--$8\%$ fewer refreshes than the no-transform arm (two-point estimate).
+At the reference point the composed scheduler cuts staleness $47.7\%$ over age-blind scheduling at the same budget (ratio of means, the reporting estimator adopted here; bootstrap $95\%$ CI $[44.0,51.1]$; the paired-seed mean of ratios is $45.1\%$, CI $[42.4,47.9]$---the preregistration fixes paired reporting, neither estimator was predesignated primary, and the paired-seed mean is the sensitivity analysis---and Table~\ref{tab:ladder} computes the rungs), and its transform buys the same freshness for $7$--$8\%$ fewer refreshes than the no-transform arm (two-point estimate).
 
 \begin{algorithm}[t]
 \caption{Composed scheduling (one tick)}
@@ -167,7 +164,7 @@ At the reference point the composed scheduler cuts staleness $47.7\%$ over age-b
 
 The composition is the entire scheme: no per-source learning of task values, no channel model beyond the estimated success probability---nothing a deployment does not already keep.
 
-Step 5 is a deployment economy: below $\sigma = 0.6$ the transform pays nothing measurable (Law~4), so the plain score runs; equation~(1) is the general form. The gate's $\sigma$ is the dispersion of the fitted per-source decay rates---the same fit that supplies the deficit---and without that fit the transform stays off. The reference cell is stated once and reused everywhere: $N = 50$,
+Step 5 is a deployment economy: below $\sigma = 0.6$ the transform pays nothing (and at $\sigma = 0$ it is slightly harmful; Law~4), so the plain score runs; equation~(1) is the general form. The gate's $\sigma$ is the dispersion of the fitted per-source decay rates---the same fit that supplies the deficit---and without that fit the transform stays off. The reference cell is stated once and reused everywhere: $N = 50$,
 $\sigma = 0.9$, $\beta = 0.1$, synthetic Gilbert-Elliott with good/bad
 dwell $10/5$ steps and tier t1 severities $0.95/0.25$---$30$ paired seeds; intervals reported below are paired-seed bootstrap $95\%$ intervals ($10{,}000$ resamples), and the contrasts are preregistered, not selected after inspection. The reference is a measured cell,
 not a best case: the full grid of $N \in \{50, 200\}$, $\sigma \in \{0, 0.3,
@@ -243,7 +240,7 @@ The $7$--$8\%$ budget figure comes from a two-point log-log interpolation, the s
 What each rung is worth in knowledge terms is Law~3's question, and where the
 rungs stop paying is Law~4's; this section priced only the composition.
 
-\section{Law 2: What Does the Readout Carry Beyond Age?}
+\section{Law 2: What the Readout Carries Within the Reconstruction Class}
 \label{sec:law2}
 
 The factors are named; the mechanism is not settled. If the activity readout
@@ -262,7 +259,7 @@ Three measured dynamics seal the verdict. Under \emph{static} dynamics the
 identity is exact to machine precision. Under \emph{self-consolidating}
 dynamics (each success adds to a per-source consolidation counter that slows the source later decay) the readout's independent
 increment returns to zero as the consolidation relaxes. Under
-\emph{activation-injecting} dynamics (observing one source spreads activation to its neighbors) the readout diverges from the reconstruction at $3 \times 10^{-3}$---three parts in a thousand on the utility scale---and is worth nothing there: where
+\emph{activation-injecting} dynamics (observing one source spreads activation to its neighbors) the readout diverges from the reconstruction at $3 \times 10^{-3}$---three parts in a thousand on the utility scale---and shows no payable contribution there under the measured dynamics: where
 activation spreads freely, scheduling gains erode from $2.9 \times 10^{-4}$
 to $6.7 \times 10^{-5}$ as the field homogenizes. The reconstruction is stated for the deterministic-decay class measured here; its stochastic boundary is measured, not assumed. Under per-step decay-rate noise (regime $s$; lognormal rate multiplier, unit mean) the identity error stays under the $3 \times 10^{-3}$ verdict line at $s \leq 0.3$ ($0.75 \times 10^{-3}$ and $2.27 \times 10^{-3}$ at $s = 0.1$ and $0.3$; the reference cell) and crosses it at $s = 1.0$ ($8.34 \times 10^{-3}$)---where the composition does not collapse: its cut rises to $54.9\%$, and the arm driven by the nominal reconstruction (age and nominal decay) trails the tracked-state arm by $7.3$ points. What fails at the boundary is the reconstruction; the composition survives it. Observation noise remains outside measured scope.
 
@@ -281,9 +278,7 @@ $d_i(t)$ that is itself a function of reconstructible state.
 Where the decay is reconstructible, the readout therefore carries no
 selection-relevant information beyond age and current decay---within the identity's class: decay deterministic between resets, constant reset on success, no observation noise---; the measured
 dynamics above are the three cases that test where the identity fails to
-hold. The verdict: the gains are decay knowledge and a utility transform, nothing
-carried by the readout itself; the score is assembled from explicit ingredients,
-not learned state.
+hold. The verdict: within the identity's class, the gains attributable to the readout-side terms are decay knowledge and a utility transform---the channel and weight factors buy their own rungs (Law~1); nothing is carried by the readout itself, and the score is assembled from explicit ingredients, not learned state.
 
 \section{Law 3: What Is Model Knowledge Worth?}
 \label{sec:law3}
@@ -293,14 +288,11 @@ inside them (what the channel term $p$ knows and what the decay term $d$
 knows), each with its own tag.
 
 Against a Whittle-index policy~\cite{r6} (the strongest reference when transition
-statistics are available), the composed score---known decay constants, no channel transition statistics---reaches $99.92\%$ of the reference's utility on average over $960$ paired runs ($99.75\%$ at the decomposition cell); the reference is given the channel transition statistics, and the absolute staleness gap is $8.0 \times 10^{-4}$ (paired bootstrap CI $[7.5 \times 10^{-4}, 8.5 \times 10^{-4}]$); the paired utility ratio is $99.92\%$ ($95\%$ bootstrap CI $[99.914, 99.924]$), and cell-wise the composition ties two cells and trails thirty of the thirty-two, the worst at $99.72\%$ The reference solves each source's restless arm exactly---a finite-state decision process over (age, channel state), relative value iteration on a passive-subsidy grid producing per-state indices---and its indexability check passes on $97.4\%$ of the state grid; on the remaining states the switching count exceeds one, the index rule is a heuristic there, and the reference utility is measured under the implemented policy rather than assumed optimal, so the $0.08\%$ headroom is the gap to the implemented reference---a floor against any unattained optimum.
+statistics are available), the composed score---known decay constants, no channel transition statistics---reaches $99.92\%$ of the reference's utility on average over $960$ paired runs ($99.75\%$ at the decomposition cell); the reference is given the channel transition statistics, and the absolute staleness gap is $8.0 \times 10^{-4}$ (paired bootstrap CI $[7.5 \times 10^{-4}, 8.5 \times 10^{-4}]$); the paired utility ratio is $99.92\%$ ($95\%$ bootstrap CI $[99.914, 99.924]$), and cell-wise the composition ties two cells and trails thirty of the thirty-two, the worst at $99.72\%$. The reference is the general age-cost Whittle construction of~\cite{r15} on the augmented state: it solves each source's restless arm exactly---a finite-state decision process over (age, channel state), relative value iteration on a passive-subsidy grid producing per-state indices---and its indexability check passes on $97.4\%$ of the state grid; on the remaining states the switching count exceeds one, the index rule is a heuristic there, and the reference utility is measured under the implemented policy rather than assumed optimal, so the $0.08\%$ headroom is the gap to the implemented reference---a floor against any unattained optimum.
 
 The decay knowledge is priced by how wrong it may be: fitting the per-source decay rates with lognormal error $e$ against the true world, the misspecified composition gives up $1.5$ of its $47.7$ points at $e = 0.25$ (95\% CI $[0.9, 2.1]$; the reference cell), $6.3$ at $e = 0.5$ (CI $[5.1, 7.7]$), and $30.2$ at $e = 1.0$ (CI $[25.7, 35.3]$)---where it still cuts $17.5\%$ against age-blind (CI $[9.5, 24.5]$). The transform demands a rough fit, not a precise one; intervals are paired-seed bootstrap.
 
-Trained scorers price the alternative: a DQN~\cite{r10} and a linear scorer lose all $32$ paired cells (grid times both severity tiers) at $10^6$ training steps by pooled margins of $6.65$ points ($95\%$ CI $[6.36, 6.94]$, DQN) and $2.40$ points ($[2.21, 2.59]$, linear)---the tested learning family. Budget sweeps to $10^7$ steps across six hyperparameter settings, an imitation warm start at $98.5\%$ of the composed value, and a policy-gradient arm topping out $0.04\%$ below composed never cross it---three learning families, one ceiling. These runs do not speak to regimes where structure is unknown and data abundant; at this scale the measured answer is that learning does not pay. The two answers
-bound each other: the empirical one (all $32$ paired cells lost at $10^6$
-training steps) and the structural one---any alternative policy, learned or
-designed, acts on the same reconstructible state (Law~2) and competes for the residual $0.08\%$ headroom to the Whittle reference; the tested learners closed none of it within $10^6$ steps.
+Trained scorers price the alternative: a DQN~\cite{r10} and a linear scorer lose all $32$ paired cells (grid times both severity tiers) at $10^6$ training steps by pooled margins of $6.65$ points ($95\%$ CI $[6.36, 6.94]$, DQN) and $2.40$ points ($[2.21, 2.59]$, linear)---the tested learning family. Budget sweeps to $10^7$ steps across six hyperparameter settings, an imitation warm start at $98.5\%$ of the composed value, and a policy-gradient arm topping out $0.04\%$ below composed never cross it---three learning families, one tested ceiling. These runs do not speak to regimes where structure is unknown and data abundant; at this scale the measured answer is that learning does not pay for the tested families. The two answers agree: the empirical one (all $32$ paired cells lost at $10^6$ training steps) and the reference-gap one---the measured distance to the implemented Whittle reference is the $0.08\%$ headroom, and the tested learners closed none of it within $10^6$ steps. Whether another decision rule over the same reconstructible state (Law~2) closes that gap is not settled here; the measured statement is about the tested learning families.
 
 \begin{table}[t]
 \centering
@@ -311,8 +303,7 @@ designed, acts on the same reconstructible state (Law~2) and competes for the re
 Tier & Buys & Does not cover \\
 \midrule
 Channel state visible & Full composition ($47.7\%$ reference) & --- \\
-Decay constants known & Weighting and transform rungs ($22.5\%$ and $5.2\%$
-relative steps) & Failed observations \\
+Weights and decay constants known & Weighting and transform rungs ($22.5\%$ and $5.2\%$ relative steps, conditional on the registered order) & Failed observations \\
 Nothing but age & Baseline & headline $47.7\%$ (per-seed $45.1\%$) left on the
 table \\
 \bottomrule
@@ -320,8 +311,8 @@ table \\
 \end{table}
 
 Table~\ref{tab:price} stacks the prices: channel state visibility is worth
-the largest rung, decay constants the next, and nothing-but-age the floor---a
-procurement guide for deployments deciding what to measure.
+the largest rung, weights and decay constants the next, and nothing-but-age the floor---a
+measurement guide for deployments deciding what to measure.
 
 \section{Law 4: Where Does the Saving Stop Paying?}
 \label{sec:law4}
@@ -329,7 +320,7 @@ procurement guide for deployments deciding what to measure.
 A cost law is only a law with its domain; this section states where the
 saving stops paying.
 
-The transform's marginal contribution is slightly negative at $\sigma = 0$ ($-3.1 \times 10^{-5}$; $95\%$ CI $[-3.13 \times 10^{-5}, -3.01 \times 10^{-5}]$, a small harm), statistically dead at $0.3$ ($-1.4 \times 10^{-5}$; CI $[-5.4 \times 10^{-5}, +2.6 \times 10^{-5}]$ straddling zero), and robustly positive from $\sigma = 0.6$ ($+1.4 \times 10^{-4}$; CI $[+0.5 \times 10^{-4}, +2.3 \times 10^{-4}]$), with the $\sigma = 0.9$ cell at $+4.8 \times 10^{-4}$ (CI $[+3.1 \times 10^{-4}, +6.6 \times 10^{-4}]$; quoted on the blind-fitted structure)---a sign law replicated across synthetic, load-proxy, packet-level, and blind-fitted channel structures.
+The transform's marginal contribution (all four marginals quoted on the blind-fitted arm) is slightly negative at $\sigma = 0$ ($-3.1 \times 10^{-5}$; $95\%$ CI $[-3.13 \times 10^{-5}, -3.01 \times 10^{-5}]$, a small harm, plausibly the concave deficit reshuffling cross-source trade-offs under uniform decay---a tentative attribution), no statistically detectable payment at $0.3$ ($-1.4 \times 10^{-5}$; CI $[-5.4 \times 10^{-5}, +2.6 \times 10^{-5}]$ straddling zero), and robustly positive from $\sigma = 0.6$ ($+1.4 \times 10^{-4}$; CI $[+0.5 \times 10^{-4}, +2.3 \times 10^{-4}]$), with the $\sigma = 0.9$ cell at $+4.8 \times 10^{-4}$ (CI $[+3.1 \times 10^{-4}, +6.6 \times 10^{-4}]$)---a sign law replicated across synthetic, load-proxy, packet-level, and blind-fitted channel structures.
 Fig.~\ref{fig:boundary} plots the marginal with its criterion segments.
 
 \begin{figure}[t]
@@ -344,12 +335,12 @@ are shown; load-proxy and packet-level replications are in the manifest. Shaded 
 Three conditions stop the payment: uniform decay and uniform weights (the
 transform reduces to a constant), budget abundance where round-robin
 suffices, and a strong baseline already in place. Channel structure shifts
-the level---$47.7\%$ synthetic against $32.2$--$52.2\%$ real---without
+the level---$47.7\%$ synthetic against $32.2$--$52.2\%$ across load-proxy and packet-level structures---without
 moving the sign law.
 
 The selection guide is one card: budget scarce and staleness costly buys channel awareness first; refreshes abundant pools task weighting ahead; heterogeneous decay adds the transform last; visible state adds nothing for free.
 
-\section{Law 5: How Much Survives Deployment?}
+\section{Law 5: What the Measured Discounts Leave}
 \label{sec:law5}
 
 Deployment discounts the saving in three separable ways (channel structure,
@@ -360,13 +351,13 @@ reference cut times that product, checked against directly measured end
 values.
 
 Real channel structure shifts the level: the composed cut holds
-$32.2$--$52.2\%$ across load-regime and packet-level burst structures
+$32.2$--$52.2\%$ across load-proxy and packet-level burst structures
 against the synthetic reference $47.7\%$---the gain laws' sign survives,
 their height does not. The structural retention is the measured pair ratio
 $32.2/47.7$.
 
 When the channel state is not directly visible, belief-state inference~\cite{r9} over
-passive outcomes recovers $87.8\%$ of the oracle gain without transition statistics---the deployable EMA belief arm---$67.7\%$ on the synthetic structure and $65.5\%$ on the load-proxy one (a preregistered $80\%$ target is met only on the packet structure), and $94.1\%$ when fitted channel rates arm the HMM variant, costs under two points at
+passive outcomes recovers $87.8\%$ of the oracle gain without transition statistics---the deployable EMA belief arm---$67.7\%$ on the synthetic structure and $65.5\%$ on the load-proxy one (a preregistered $80\%$ target registered on the synthetic structure: missed there at $67.7\%$, cleared only on the packet structure), and $94.1\%$ when fitted channel rates arm the HMM variant, costs under two points at
 $\times 2 / \times 0.5$ rate mismatch, and needs ranking---not calibrated probabilities. Brier scores against a prior baseline for every arm are reported in the supplement inference verdicts. The visibility retention is the independently measured
 recovery statistic.
 
@@ -378,13 +369,13 @@ $32.9\%$). The parameter retention is the pair ratio of the chain's fitted-struc
 
 \begin{table}[t]
 \centering
-\caption{The deployment discount account, one chain per measured structure.
+\caption{The deployment discount account---an accounting decomposition within one measurement campaign, not an independent deployment validation---one chain per measured structure.
 Each chain carries its own visibility retention ($0.878$ packet structure, $0.844$ blind-fitted structure) and telescopes against its direct check at displayed precision ($28.3$ chain
 against $28.3$ direct; $27.1$ against $27.1$). The gap between the
 chains is dominated by visibility drift ($0.878$ against $0.844$, about one
 point); the parameter step contributes about $0.1$ point. Structure and parameter
 retentions are the pessimistic ends of their bands (some real structures
-discount nothing). Check rows are direct measurements used in none of the factors. The $27.2\%$ chain step is the displayed intermediate ($32.2 \times 0.844$); the chain end is $27.1\%$.}
+discount nothing). Check rows are direct measurements of the composed policy from the same measurement campaign. The $27.2\%$ chain step is the displayed intermediate ($32.2 \times 0.844$); the chain end is $27.1\%$.}
 \label{tab:net}
 \begin{tabular}{@{}lcc@{}}
 \toprule
@@ -409,7 +400,7 @@ Check: direct (fitted, fully blind) & --- & $27.1\%$ \\
 \begin{algosteps}
 \item Maintain per-source success estimates from outcome history (the EMA arm); or
 \item fit a two-state Gilbert-Elliott model by maximum likelihood on the outcome sequence (the fitted arm; $P_{GB}$, $P_{BG}$ and per-state success); or
-\item perform no estimation at all (the fully blind arm).
+\item perform no estimation at all (the no-estimation arm).
 \end{algosteps}
 \end{algorithm}
 
@@ -417,20 +408,17 @@ The fitted parameters enter Algorithm~1 only through $\hat p_i$; the laws price 
 
 Two scope notes bound the account. The structural retention takes the
 pessimistic end of the measured band ($32.2/47.7$; the top of the band, $52.2/47.7 > 1$, shows some real structures friendlier than the synthetic
-reference, discounting nothing). The parameter retention takes the uniform
-fit ($32.1/32.2$); the per-source fit's $32.9\%$ is within-platform variation and enters no factor.
+reference, discounting nothing). The parameter retention is the chain-endpoint ratio ($27.1/27.2$); the uniform fit's own ratio ($32.1/32.2$) agrees at displayed precision, and the per-source fit's $32.9\%$ is within-platform variation that enters no factor.
 
-The boundary survives drift: under piecewise heterogeneity shifts with dwell down to $100$ steps the fixed composition pays under $0.01\%$ against an oracle tier-switcher, and under channel-parameter drift the belief arm's recovery is flat (its bandwidth is set by the channel's own micro-state dwell), while stale fitted rates cost a constant six points. The heterogeneity itself is unidentifiable from passive outcomes (estimator AUC $\approx 0.5$): what the outcomes reveal, the composition tracks; what they do not, only re-measurement reaches.
+The boundary survives drift: under piecewise heterogeneity shifts with dwell down to $100$ steps the fixed composition gives up under $0.01\%$ to an oracle tier-switcher, and under channel-parameter drift the belief arm's recovery is flat (its bandwidth is set by the channel's own micro-state dwell), while stale fitted rates cost a constant six points. The heterogeneity itself is unidentifiable from passive outcomes (estimator AUC $\approx 0.5$): what the outcomes reveal, the composition tracks; what they do not, only re-measurement reaches.
 
 Table~\ref{tab:net} states the account in two chains. The packet chain
 predicts $28.3\%$ against its direct check $28.3\%$; the fitted chain
 predicts $27.1\%$ against the fully blind direct check $27.1\%$ (what a
-deployment with only passive outcomes and no calibration actually runs). The serial product telescopes within each structure (its own factors against its own direct check); it is a decomposition, not an identity. The preregistered transfer check---composing the factors across structures to predict the deployment direct---landed at $28.2\%$ against $27.06\%$ direct: $1.1$ points off the frozen $0.5$-point criterion. The miss is the visibility-retention drift, not an interaction among the factors: the chain's factors were measured where the readout retains $87.8\%$ of the selection-relevant signal and deployed where it retains $84.4\%$; rescaling the chain by the measured ratio ($28.2 \times 84.4/87.8 = 27.1$) lands $0.05$ points from the direct, inside the frozen band. What carries across structures is the serial product; what must be re-measured on arrival is the retention---a single calibration number---and the boundary of transfer is exactly that drift. The rescale is a post-hoc first-order attribution on a single pair of structures; the preregistered verdict stands. Of the spread between
+deployment with only passive outcomes and no calibration actually runs). The serial product telescopes within each structure (its own factors against its own direct check); it is a decomposition, not an identity. The preregistered transfer check---composing the factors across structures to predict the deployment direct---landed at $28.2\%$ against $27.06\%$ direct: a residual of $1.1$ points against the frozen $0.5$-point tolerance. Exploratorily, the miss reads as visibility-retention drift rather than interaction among the factors: the chain's factors were measured where the readout retains $87.8\%$ of the selection-relevant signal and deployed where it retains $84.4\%$; rescaling the chain by the measured ratio ($28.2\times 84.4/87.8 = 27.1$) lands $0.05$ points from the direct. This rescale is an exploratory, post-hoc first-order attribution on a single pair of structures; it does not alter the frozen verdict---the preregistered transfer criterion is unmet---and whether the serial product carries across structures with only retention re-measured is an open question for held-out structures. Of the spread between
 $28.3\%$ and $27.1\%$, about one point is visibility drift across channel
 structures ($87.8\%$ on the packet structure against $84.4\%$ on the blind-fitted one) and about $0.1$ point is
-the parameter step. The plain
-beta-Bernoulli arm without the exponential-moving-average correction---the
-corrected EMA arm tracks a running success-rate estimate---collapses on the fitted channel
+the parameter step. The corrected EMA arm tracks a running success-rate estimate; the plain beta-Bernoulli arm without that correction collapses on the fitted channel
 ($-108\%$, worse than age-blind---the documented prior-collapse pathology: discounting erodes the prior mass until a single outcome pins the estimate at overconfident extremes ($0.99/0.01$), anti-informative where isolated losses dominate), confirming that the belief arms need
 ranking, not calibrated probabilities.
 
@@ -466,23 +454,39 @@ The manifest totals $34{,}560$ paired runs for the laws, $17{,}280$ for the
 inference study, and $5{,}760$ each for the parameter and triple arms, all on
 fixed seeds $2026100700$--$2026100729$ with hypotheses pre-registered before
 the runs. Code, preregistrations, and verdict files are released at
-\url{https://github.com/lipinlab/cost-laws-status-update-scheduling} and bundled as supplementary material.
+\url{https://github.com/lipinlab/cost-laws-status-update-scheduling} and bundled as supplementary material (with the dated pre-registration files and a LICENSE).
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Five laws were promised; five are measured. The composition buys $47.7\%$
-where decay is heterogeneous. The readout carries nothing the factors do not
-already price. Model knowledge is worth only the gap to Whittle; the tested learners, at this scale, are not. Under budget scarcity the law pays for $\sigma$ at or above
-$0.6$. And deployment discounts the saving in series, to a directly measured net of $27.1\%$ on the blind-fitted structure ($28.3\%$ on the packet structure).
+Five laws were promised and five are delivered: four are measured regularities, one a constructive mechanism with measured boundaries. The composition buys $47.7\%$
+where decay is heterogeneous. Within the identity's class, the readout carries nothing the factors do not
+already price. Model knowledge is worth only the gap to Whittle; the tested learners, at this scale, are not. Under budget scarcity the transform pays where $\sigma$ is at or above
+$0.6$. And the measured discounts compound in series, to a directly measured net of $27.1\%$ on the blind-fitted structure ($28.3\%$ on the packet structure). The preregistered cross-structure transfer check landed $1.1$ points off the direct measurement, outside the frozen $0.5$-point tolerance; generalization across structures is a measured boundary, not a promise.
 
-The boundaries are the product: uniform decay makes the transform dead,
-abundant budgets make round-robin sufficient, and data-rich teams should
-price the Whittle option directly; the laws say where not to buy.
+The boundary map is part of the result: uniform decay leaves the transform with no detectable payment, abundant budgets make round-robin sufficient, and data-rich teams should price the Whittle option directly; the laws state where the saving stops paying.
 
 What the laws do not yet say is what staleness costs the business: the
 translation from freshness cuts to inspection latency and fleet accuracy is
 the next measurement.
+
+
+\section*{Appendix: Pre-registration, Deviations, and Artifacts}
+The confirmatory criteria were frozen before their runs in four dated files in
+the repository: \texttt{PREREG\_20261007.md} (paired-comparison and
+bootstrap-CI discipline for the main runs, seed segment
+2026100700--2026100729), \texttt{PREREG\_20261009.md} (a robustness
+extension, labeled post-hoc to the main chain),
+\texttt{PREREG\_20261124\_infer.md} (the belief-state inference criteria),
+and \texttt{PREREG\_20261125\_tc.md} (the transfer check: the chain product
+must land within $0.5$ points of the direct measurement---its recorded verdict
+is the reported miss). Deviations are labeled in place: neither effect
+estimator was predesignated primary, so both are reported, with the ratio of
+means as the reporting estimator and the paired-seed mean as the sensitivity
+analysis. The confirmatory claims are the five laws' preregistered tests; all
+grid intervals are pointwise, unadjusted, and descriptive. The repository
+further carries a LICENSE, a MANIFEST, the as-run scripts and verdict outputs;
+version history timestamps every frozen criterion. No third-party registration service was used; the freeze evidence is the dated files and the repository history.
 
 \section*{Appendix: Learner Specifications}
 

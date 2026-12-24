@@ -1,9 +1,9 @@
-# Cost Laws of Cognitive Status-Update Scheduling — Reproduction Supplement
+# Measured Cost Laws of Status-Update Scheduling — Reproduction Supplement
 
 A scheduler that buys fewer refreshes at equal staleness with no training and no
 new sensors.
 
-This artifact accompanies the manuscript *Cost Laws of Cognitive Status-Update
+This artifact accompanies the manuscript *Measured Cost Laws of Status-Update
 Scheduling: What the Composition Buys, What Knowledge Costs, and Where the Saving
 Stops Paying*. It ships the as-run scripts, pre-registration records, raw outputs,
 verdict files, and figures behind every number in the paper. MANIFEST.md is the
@@ -53,7 +53,7 @@ arguments, inputs, and checkpoints.
 
 If you use this artifact, please cite:
 
-> Cost Laws of Cognitive Status-Update Scheduling: What the Composition Buys,
+> Measured Cost Laws of Status-Update Scheduling: What the Composition Buys,
 > What Knowledge Costs, and Where the Saving Stops Paying.
 >
 > [DOI to be deposited on acceptance]
