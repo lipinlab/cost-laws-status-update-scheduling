@@ -492,6 +492,9 @@ version history timestamps every frozen criterion. No third-party registration s
 
 The DQN arm scores each source with a multilayer perceptron over five per-source features (activity, age, weight, estimated success, current decay) and selects the top-$k$; training runs $2{,}000$ episodes of $500$ steps with Adam (the budget sweep extends the episodes tenfold; the supplement scripts cover both), in the two learning-rate arms $10^{-3}$ and $3 \times 10^{-4}$; the linear arm is a linear head over the same features. Architecture, targets, seeds, and wall times are in the supplement training scripts and log.
 
+\section*{Conflict of Interest}
+The authors declare no conflicts of interest.
+
 \section*{Acknowledgment}
 An AI language-model assistant was used for language editing and proofreading
 of this manuscript. All technical content, measurements, and conclusions are
